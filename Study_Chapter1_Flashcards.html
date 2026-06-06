@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISTQB Foundation · Ch.1 — Learn the Terms (Flashcards)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper: oklch(0.975 0.014 84);
+    --card: oklch(0.995 0.006 84);
+    --ink: oklch(0.245 0.022 196);
+    --ink-2: oklch(0.43 0.02 196);
+    --ink-3: oklch(0.575 0.015 196);
+    --line: oklch(0.9 0.012 196);
+    --line-2: oklch(0.85 0.016 196);
+    --brand: oklch(0.52 0.085 196);
+    --brand-ink: oklch(0.33 0.07 196);
+    --accent: oklch(0.72 0.135 66);
+    --accent-ink: oklch(0.5 0.12 60);
+    --ok: oklch(0.55 0.11 156);
+    --ok-bg: oklch(0.955 0.04 156);
+    --ok-line: oklch(0.78 0.09 156);
+    --no: oklch(0.555 0.16 27);
+    --no-bg: oklch(0.955 0.035 27);
+    --no-line: oklch(0.83 0.1 27);
+    --shadow: 0 1px 2px oklch(0.3 0.03 196 / .06), 0 10px 30px oklch(0.3 0.03 196 / .09);
+    --shadow-sm: 0 1px 2px oklch(0.3 0.03 196 / .07);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  body{
+    font-family: var(--sans); color: var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(oklch(0.3 0.04 196 / .05) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    line-height: 1.55; -webkit-font-smoothing: antialiased; min-height: 100vh;
+  }
+  .rail{ position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; }
+  .rail__fill{ height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--ok)); transition: width .45s cubic-bezier(.2,.7,.1,1); }
+
+  .wrap{ max-width: 720px; margin: 0 auto; padding: clamp(1.4rem,4vw,3rem) clamp(1.1rem,4vw,1.6rem) 5rem; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 0 1.6rem; }
+  .mark{ display:flex; align-items:baseline; gap:.55rem; font-family:var(--serif); font-weight:600; }
+  .mark b{ color:var(--brand-ink); }
+  .mark span{ color:var(--ink-3); font-size:.82rem; font-family:var(--sans); font-weight:500; letter-spacing:.06em; text-transform:uppercase; }
+  .navlinks{ display:flex; gap:.4rem; }
+
+  .overline{ font-size:.78rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:.9rem; }
+  h1.title{ font-family:var(--serif); font-weight:600; font-size:clamp(2.1rem,7vw,3.4rem); line-height:1.03; letter-spacing:-0.02em; }
+  h1.title em{ font-style:italic; color:var(--brand-ink); }
+  .lede{ margin-top:1rem; font-size:clamp(1rem,2.4vw,1.15rem); color:var(--ink-2); max-width:54ch; }
+
+  .progress-note{ margin:1.6rem 0; padding:1rem 1.2rem; border:1.5px solid var(--line); border-left:3px solid var(--ok); border-radius:0 14px 14px 0; background:var(--ok-bg); display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+  .progress-note b{ font-family:var(--serif); }
+  .progress-note .reset{ margin-left:auto; font-size:.82rem; color:var(--ink-3); background:none; border:none; cursor:pointer; text-decoration:underline; }
+
+  .setup{ margin:1.8rem 0; display:grid; gap:1.4rem; }
+  .field__label{ font-size:.82rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); margin-bottom:.7rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.55rem; }
+  .chip-btn{ font-family:var(--sans); font-size:.92rem; font-weight:500; padding:.55rem .95rem; border-radius:999px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink-2); cursor:pointer; transition:all .18s ease; }
+  .chip-btn:hover{ border-color:var(--brand); color:var(--ink); }
+  .chip-btn[aria-pressed="true"]{ background:var(--brand-ink); border-color:var(--brand-ink); color:oklch(0.98 0.01 84); }
+  .chip-btn .n{ opacity:.7; font-variant-numeric:tabular-nums; }
+
+  .seg{ display:inline-flex; border:1.5px solid var(--line-2); border-radius:12px; overflow:hidden; background:var(--card); }
+  .seg button{ font-family:var(--sans); font-size:.92rem; font-weight:500; padding:.6rem 1.1rem; border:none; background:transparent; color:var(--ink-2); cursor:pointer; transition:all .16s ease; }
+  .seg button[aria-pressed="true"]{ background:var(--brand-ink); color:oklch(0.98 0.01 84); }
+
+  .toggle{ display:flex; align-items:center; gap:.7rem; cursor:pointer; user-select:none; font-size:.95rem; color:var(--ink-2); }
+  .toggle input{ position:absolute; opacity:0; pointer-events:none; }
+  .switch{ width:42px; height:24px; border-radius:999px; background:var(--line-2); position:relative; transition:background .2s ease; flex:none; }
+  .switch::after{ content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--card); box-shadow:var(--shadow-sm); transition:transform .2s cubic-bezier(.2,.7,.1,1); }
+  .toggle input:checked + .switch{ background:var(--brand); }
+  .toggle input:checked + .switch::after{ transform:translateX(18px); }
+
+  .btn{ font-family:var(--sans); font-size:1rem; font-weight:600; padding:.85rem 1.5rem; border-radius:12px; border:1.5px solid var(--line-2); background:var(--card); color:var(--ink); cursor:pointer; transition:all .18s ease; }
+  .btn:hover{ transform:translateY(-1px); box-shadow:var(--shadow); border-color:var(--brand); }
+  .btn:active{ transform:translateY(0); }
+  .btn.primary{ background:var(--brand-ink); border-color:var(--brand-ink); color:oklch(0.98 0.01 84); }
+  .btn.primary:hover{ background:var(--brand); }
+  .btn.ghost{ background:transparent; border-color:transparent; color:var(--ink-3); }
+  .btn.ghost:hover{ color:var(--ink); border-color:var(--line-2); box-shadow:none; }
+  .btn.small{ font-size:.88rem; padding:.55rem 1rem; }
+  .btn.big{ font-size:1.08rem; padding:1rem 1.9rem; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+  .cta-row{ display:flex; gap:.8rem; flex-wrap:wrap; align-items:center; margin-top:.4rem; }
+  .kbd-tip{ font-size:.82rem; color:var(--ink-3); }
+  .kbd{ font-family:var(--serif); font-size:.78rem; font-weight:600; background:var(--card); border:1px solid var(--line-2); border-bottom-width:2px; border-radius:6px; padding:.08em .42em; }
+
+  /* study header */
+  .study-head{ display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .counts{ display:flex; gap:1.2rem; font-size:.9rem; }
+  .counts .c b{ font-family:var(--serif); font-size:1.15rem; }
+  .counts .mastered b{ color:var(--ok); }
+  .counts .learning b{ color:var(--accent-ink); }
+  .study-head .chip{ font-size:.74rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--brand-ink); background:oklch(0.52 0.085 196 / .12); padding:.3rem .7rem; border-radius:999px; margin-left:auto; }
+
+  /* flip card */
+  .scene{ perspective:1600px; margin:.3rem 0 1.4rem; }
+  .flip{ position:relative; width:100%; min-height:clamp(310px,46vh,420px); transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.1,1); cursor:pointer; }
+  .flip.flipped{ transform:rotateY(180deg); }
+  .face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border:1.5px solid var(--line-2); border-radius:22px; background:var(--card); box-shadow:var(--shadow); padding:clamp(1.4rem,5vw,2.6rem); display:flex; flex-direction:column; overflow:auto; }
+  .face.front{ align-items:center; justify-content:center; text-align:center; }
+  .face.back{ transform:rotateY(180deg); gap:.5rem; }
+  .face-label{ font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); }
+  .front .term{ font-family:var(--serif); font-weight:600; font-size:clamp(1.9rem,6.5vw,3rem); line-height:1.08; letter-spacing:-0.02em; color:var(--brand-ink); margin:.7rem 0; }
+  .front .prompt{ font-size:.92rem; color:var(--ink-3); margin-top:.4rem; }
+  .front .defprompt{ font-family:var(--serif); font-size:clamp(1.25rem,3.6vw,1.7rem); font-weight:500; line-height:1.25; color:var(--ink); margin:.6rem 0; }
+  .flip-icon{ position:absolute; top:1.1rem; right:1.3rem; font-size:1.1rem; opacity:.4; }
+
+  .back .answer{ font-family:var(--serif); font-weight:600; font-size:clamp(1.5rem,4.5vw,2.1rem); color:var(--brand-ink); line-height:1.1; }
+  .back .definition{ font-size:clamp(1.02rem,2.6vw,1.18rem); color:var(--ink); line-height:1.45; }
+  .back .syn{ font-size:.92rem; color:var(--ink-2); }
+  .back .syn b{ color:var(--ink-3); font-weight:600; text-transform:uppercase; font-size:.74rem; letter-spacing:.08em; }
+  .back .hook{ margin-top:auto; padding:.8rem 1rem; border-left:3px solid var(--accent); background:oklch(0.72 0.135 66 / .1); border-radius:0 12px 12px 0; font-size:.96rem; color:var(--ink-2); }
+  .back .hook b{ color:var(--accent-ink); }
+
+  .rate{ display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  .rate .btn{ padding:1rem; font-size:1.02rem; }
+  .rate .still{ border-color:var(--no-line); color:var(--no); background:var(--no-bg); }
+  .rate .still:hover{ border-color:var(--no); }
+  .rate .got{ border-color:var(--ok-line); color:#fff; background:var(--ok); }
+  .rate .got:hover{ background:oklch(0.5 0.11 156); border-color:var(--ok); }
+  .rate-hint{ text-align:center; font-size:.82rem; color:var(--ink-3); margin-top:.9rem; }
+
+  /* browse / read mode */
+  .sheet{ display:grid; gap:1.6rem; margin-top:1rem; }
+  .sheet .cat h3{ font-family:var(--serif); font-size:1.45rem; font-weight:600; margin-bottom:.2rem; color:var(--brand-ink); }
+  .sheet .cat .catn{ font-size:.8rem; color:var(--ink-3); margin-bottom:.9rem; }
+  .term-row{ padding:.9rem 1.1rem; border:1.5px solid var(--line); border-left:3px solid var(--brand); border-radius:0 12px 12px 0; background:var(--card); margin-bottom:.6rem; }
+  .term-row .t{ font-family:var(--serif); font-weight:600; font-size:1.15rem; }
+  .term-row .t .badge{ font-size:.7rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); background:var(--paper); border:1px solid var(--line-2); border-radius:999px; padding:.1rem .5rem; margin-left:.5rem; vertical-align:middle; }
+  .term-row .d{ color:var(--ink-2); margin-top:.2rem; }
+  .term-row .h{ font-size:.9rem; color:var(--accent-ink); margin-top:.45rem; }
+
+  /* done */
+  .done{ text-align:center; padding:2rem 0; }
+  .done .big{ font-family:var(--serif); font-size:clamp(3rem,12vw,5rem); }
+  .done h2{ font-family:var(--serif); font-size:clamp(1.6rem,5vw,2.2rem); font-weight:600; margin:.4rem 0; }
+  .done p{ color:var(--ink-2); max-width:40ch; margin:0 auto 1.4rem; }
+  .done .cta-row{ justify-content:center; }
+
+  [hidden]{ display:none !important; }
+  .footer{ margin-top:3rem; padding-top:1.4rem; border-top:1px solid var(--line); font-size:.82rem; color:var(--ink-3); text-align:center; }
+  @media (max-width:560px){ .rate{ grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important; } .flip{ transition:none!important; } }
+</style>
+</head>
+<body>
+<div class="rail"><div class="rail__fill" id="rail"></div></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="mark">ISTQB <b>·</b> <span>Learn · Chapter 1</span></div>
+    <div class="navlinks" id="nav" hidden>
+      <button class="btn ghost small" id="navRead">Read</button>
+      <button class="btn ghost small" id="navHome">Setup</button>
+    </div>
+  </div>
+
+  <!-- ================= START ================= -->
+  <main id="screen-start">
+    <p class="overline">Fundamentals of Testing · Memorize the vocabulary</p>
+    <h1 class="title">Learn the <em>terms</em><br/>until they stick.</h1>
+    <p class="lede">Flashcards with spaced repetition. Hard cards keep coming back; a term is only “learned” once you recall it correctly twice. Each card has a plain-English memory hook for the exam traps.</p>
+
+    <div class="progress-note" id="progNote" hidden>
+      <span>📚 <b id="progText">You've learned 0 / 30 so far.</b></span>
+      <button class="reset" id="resetBtn">Reset progress</button>
+    </div>
+
+    <div class="setup">
+      <div class="field">
+        <div class="field__label">What to study</div>
+        <div class="chips" id="catChips"></div>
+      </div>
+      <div class="field">
+        <div class="field__label">Card direction</div>
+        <div class="seg" id="dirSeg">
+          <button data-dir="t2d" aria-pressed="true">Term → Definition</button>
+          <button data-dir="d2t" aria-pressed="false">Definition → Term</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="skipMastered" /><span class="switch"></span>Skip terms I've already learned</label>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn primary big" id="startBtn">🎴 Start flashcards</button>
+      <button class="btn big" id="readBtn">📖 Read them first</button>
+    </div>
+    <p class="kbd-tip" style="margin-top:1rem"><span class="kbd">Space</span> flip · <span class="kbd">1</span> still learning · <span class="kbd">2</span> got it</p>
+  </main>
+
+  <!-- ================= STUDY ================= -->
+  <main id="screen-study" hidden>
+    <div class="study-head">
+      <div class="counts">
+        <div class="c mastered">✓ Learned <b id="cMastered">0</b></div>
+        <div class="c learning">↻ To go <b id="cLeft">0</b></div>
+      </div>
+      <span class="chip" id="cCat">—</span>
+    </div>
+
+    <div class="scene">
+      <div class="flip" id="flip">
+        <div class="face front" id="front"><span class="flip-icon">⟳</span></div>
+        <div class="face back" id="back"><span class="flip-icon">⟳</span></div>
+      </div>
+    </div>
+
+    <div class="rate">
+      <button class="btn still" id="stillBtn" disabled>↺ Still learning</button>
+      <button class="btn got" id="gotBtn" disabled>✓ Got it</button>
+    </div>
+    <p class="rate-hint" id="rateHint">Try to recall it, then tap the card to check.</p>
+  </main>
+
+  <!-- ================= READ ================= -->
+  <main id="screen-read" hidden>
+    <p class="overline">Reference sheet · all 30 terms</p>
+    <h1 class="title" style="font-size:clamp(1.8rem,6vw,2.6rem)">Read, then drill.</h1>
+    <div class="sheet" id="sheet"></div>
+    <div class="cta-row" style="margin-top:2rem">
+      <button class="btn primary big" id="readDone">🎴 Start flashcards →</button>
+    </div>
+  </main>
+
+  <!-- ================= DONE ================= -->
+  <main id="screen-done" hidden>
+    <div class="done">
+      <div class="big">🎉</div>
+      <h2 id="doneTitle">All learned!</h2>
+      <p id="doneText">You recalled every term in this set. Lock it in by switching direction, or test yourself in the quiz.</p>
+      <div class="cta-row">
+        <button class="btn primary" id="doneAgain">Study again</button>
+        <button class="btn" id="doneFlip">Flip direction & study</button>
+        <button class="btn ghost" id="doneHome">Back to setup</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">ISTQB® CTFL v4.0 · Chapter 1 glossary — study aid. Definitions per the official ISTQB Glossary.</div>
+</div>
+
+<script>
+/* ============================ TERMS ============================ */
+const TERMS = [
+  // --- Error, Defect & Failure ---
+  { t:'error', cat:'Error, Defect & Failure', def:'A human action that produces an incorrect result.', syn:'mistake', hook:'The HUMAN slip that creates a defect.' },
+  { t:'defect', cat:'Error, Defect & Failure', def:'An imperfection or deficiency in a work product where it does not meet its requirements or specifications.', syn:'bug, fault', hook:'The flaw sitting IN the code/document. (bug = fault = defect)' },
+  { t:'failure', cat:'Error, Defect & Failure', def:'An event in which a component or system does not perform a required function within specified limits.', syn:null, hook:'The EVENT you observe when a defect runs. Chain: Error → Defect → Failure.' },
+  { t:'debugging', cat:'Error, Defect & Failure', def:'The process of finding, analyzing and removing the causes of failures in a component or system.', syn:null, hook:'Devs DEBUG to remove the cause. Testers TEST to find it. (a non-testing activity)' },
+  { t:'root cause', cat:'Error, Defect & Failure', def:'A source of a defect such that if it is removed, the occurrence of the defect type is decreased or removed.', syn:null, hook:'The deepest source — fix it once, prevent many defects.' },
+
+  // --- Quality & Checking ---
+  { t:'quality', cat:'Quality & Checking', def:'The degree to which a work product satisfies stated and implied needs of its stakeholders.', syn:null, hook:'Meets stakeholders’ STATED and IMPLIED needs.' },
+  { t:'quality assurance', cat:'Quality & Checking', def:'Activities focused on providing confidence that quality requirements will be fulfilled.', syn:'QA', hook:'Process-focused & PREVENTIVE. Builds CONFIDENCE. (QA ≠ testing)' },
+  { t:'testing', cat:'Quality & Checking', def:'The process within the SDLC that evaluates the quality of a component or system and related work products.', syn:null, hook:'Evaluates quality. A form of quality CONTROL (product-focused, corrective).' },
+  { t:'verification', cat:'Quality & Checking', def:'Confirmation by examination and through provision of objective evidence that specified requirements have been fulfilled.', syn:null, hook:'Built it RIGHT? → meets the SPEC / requirements.' },
+  { t:'validation', cat:'Quality & Checking', def:'Confirmation by examination that a work product matches a stakeholder’s needs.', syn:null, hook:'Built the RIGHT thing? → meets user/stakeholder NEEDS.' },
+
+  // --- The Test Process (8 activities) ---
+  { t:'test process', cat:'The Test Process', def:'The set of interrelated activities: test planning, monitoring, control, analysis, design, implementation, execution, and completion.', syn:null, hook:'All 8 activities together. Order: Plan → Monitor & Control → Analyse → Design → Implement → Execute → Complete.' },
+  { t:'test planning', cat:'The Test Process', def:'The activity of establishing or updating a test plan.', syn:null, hook:'Define objectives + approach → the test PLAN.' },
+  { t:'test monitoring', cat:'The Test Process', def:'The activity that checks the status of testing activities, identifies variances from planned or expected, and reports status to stakeholders.', syn:null, hook:'MEASURE & REPORT. No corrective action — that’s control.' },
+  { t:'test control', cat:'The Test Process', def:'The activity that develops and applies corrective actions to get a test project on track when it deviates from what was planned.', syn:null, hook:'CORRECTIVE action — steer back on track. (acts on what monitoring shows)' },
+  { t:'test analysis', cat:'The Test Process', def:'The activity that identifies test conditions by analyzing the test basis.', syn:null, hook:'Answers “WHAT to test?” → produces test CONDITIONS.' },
+  { t:'test design', cat:'The Test Process', def:'The activity that derives and specifies test cases from test conditions.', syn:null, hook:'Answers “HOW to test?” → produces test CASES.' },
+  { t:'test implementation', cat:'The Test Process', def:'The activity that prepares the testware needed for test execution based on test analysis and design.', syn:null, hook:'PREPARE the testware (data, environment, procedures).' },
+  { t:'test execution', cat:'The Test Process', def:'The activity that runs a test on a component or system producing actual results.', syn:null, hook:'RUN the tests → produces ACTUAL results.' },
+  { t:'test completion', cat:'The Test Process', def:'The activity that makes testware available for later use, leaves test environments in a satisfactory condition, and communicates results to relevant stakeholders.', syn:null, hook:'WRAP-UP: archive testware, tidy environment, report results.' },
+
+  // --- Artifacts & Objects ---
+  { t:'test basis', cat:'Artifacts & Objects', def:'The body of knowledge used as the basis for test analysis and design.', syn:null, hook:'The SOURCE you derive tests from (specs, requirements, etc.).' },
+  { t:'test object', cat:'Artifacts & Objects', def:'The work product to be tested.', syn:'test item', hook:'The thing UNDER test.' },
+  { t:'test condition', cat:'Artifacts & Objects', def:'A testable aspect of a component or system identified as a basis for testing.', syn:null, hook:'A testable ASPECT — the “what”, not yet the “how”.' },
+  { t:'test case', cat:'Artifacts & Objects', def:'A set of preconditions, inputs, actions, expected results and postconditions, developed based on test conditions.', syn:null, hook:'Preconditions + inputs + actions + EXPECTED results + postconditions.' },
+  { t:'test procedure', cat:'Artifacts & Objects', def:'A sequence of test cases in execution order, plus any associated setup preconditions and wrap-up activities.', syn:null, hook:'Test cases put in EXECUTION ORDER.' },
+  { t:'test data', cat:'Artifacts & Objects', def:'Data needed for test execution.', syn:'test dataset', hook:'The data you FEED into execution.' },
+  { t:'test result', cat:'Artifacts & Objects', def:'The consequence / outcome of the execution of a test.', syn:'outcome, test outcome, result', hook:'The OUTCOME of running a test.' },
+  { t:'test objective', cat:'Artifacts & Objects', def:'The purpose for testing.', syn:'test goal', hook:'The PURPOSE / goal of testing.' },
+  { t:'testware', cat:'Artifacts & Objects', def:'Work products produced during the test process for use in planning, designing, executing, evaluating and reporting on testing.', syn:null, hook:'All the WORK PRODUCTS testing produces.' },
+  { t:'coverage', cat:'Artifacts & Objects', def:'The degree to which specified coverage items are exercised by a test suite, expressed as a percentage.', syn:'test coverage', hook:'Always a %. “How much did my tests touch?”' },
+  { t:'traceability', cat:'Artifacts & Objects', def:'The ability to establish explicit relationships between related work products or items within work products.', syn:null, hook:'LINKS between related work products (requirement ↔ case ↔ result).' }
+];
+
+const CATS = ['Error, Defect & Failure','Quality & Checking','The Test Process','Artifacts & Objects'];
+const CAT_SHORT = {
+  'Error, Defect & Failure':'Error / Defect / Failure',
+  'Quality & Checking':'Quality & V&V',
+  'The Test Process':'Test Process',
+  'Artifacts & Objects':'Artifacts'
+};
+const TARGET = 2;          // correct recalls needed to "learn" a card
+const STORE_KEY = 'istqb_ch1_learned_v1';
+
+/* ============================ STATE ============================ */
+const $ = s => document.querySelector(s);
+const screens = { start:$('#screen-start'), study:$('#screen-study'), read:$('#screen-read'), done:$('#screen-done') };
+let selectedCats = new Set(CATS);
+let dir = 't2d';
+let learned = loadLearned();   // Set of term names learned previously
+let queue = [], deckSize = 0, current = null, flipped = false, seenBack = false;
+
+function loadLearned(){ try{ return new Set(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')); }catch(e){ return new Set(); } }
+function saveLearned(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify([...learned])); }catch(e){} }
+
+function show(name){ for(const k in screens) screens[k].hidden = (k!==name); $('#nav').hidden = (name==='start'); window.scrollTo({top:0}); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---- start screen ---- */
+function buildCatChips(){
+  const box = $('#catChips'); box.innerHTML='';
+  CATS.forEach(cat=>{
+    const n = TERMS.filter(t=>t.cat===cat).length;
+    const b = document.createElement('button');
+    b.className='chip-btn'; b.dataset.cat=cat; b.setAttribute('aria-pressed','true');
+    b.innerHTML = CAT_SHORT[cat]+' <span class="n">'+n+'</span>';
+    b.addEventListener('click', ()=>{
+      const on = b.getAttribute('aria-pressed')==='true';
+      if(on && selectedCats.size===1) return;          // keep at least one
+      b.setAttribute('aria-pressed', String(!on));
+      if(on) selectedCats.delete(cat); else selectedCats.add(cat);
+    });
+    box.appendChild(b);
+  });
+}
+function refreshProgressNote(){
+  const total = TERMS.length, got = TERMS.filter(t=>learned.has(t.t)).length;
+  $('#progNote').hidden = got===0;
+  $('#progText').textContent = 'You’ve learned '+got+' / '+total+' so far.';
+}
+$('#dirSeg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  dir = b.dataset.dir;
+  [...$('#dirSeg').children].forEach(x=> x.setAttribute('aria-pressed', String(x===b)));
+});
+$('#resetBtn').addEventListener('click', ()=>{ learned = new Set(); saveLearned(); refreshProgressNote(); });
+
+/* ---- build & start ---- */
+function startStudy(){
+  let pool = TERMS.filter(t=> selectedCats.has(t.cat));
+  if($('#skipMastered').checked) pool = pool.filter(t=> !learned.has(t.t));
+  if(pool.length===0){ alert('Nothing to study — every selected term is already learned. Turn off “skip” or pick more.'); return; }
+  queue = shuffle(pool.map(t=> ({ ref:t, box:0 })));
+  deckSize = queue.length;
+  show('study');
+  nextCard();
+}
+function nextCard(){
+  updateCounts();
+  if(queue.length===0){ finishStudy(); return; }
+  current = queue[0];
+  flipped = false; seenBack = false;
+  $('#flip').classList.remove('flipped');
+  $('#stillBtn').disabled = true; $('#gotBtn').disabled = true;
+  $('#rateHint').textContent = 'Try to recall it, then tap the card to check.';
+  $('#cCat').textContent = CAT_SHORT[current.ref.cat];
+  renderFaces(current.ref);
+}
+function renderFaces(c){
+  const front = $('#front'), back = $('#back');
+  front.innerHTML = '<span class="flip-icon">⟳</span>';
+  back.innerHTML  = '<span class="flip-icon">⟳</span>';
+
+  if(dir==='t2d'){
+    front.insertAdjacentHTML('beforeend',
+      '<div class="face-label">Term</div>'+
+      '<div class="term">'+esc(c.t)+'</div>'+
+      '<div class="prompt">Recall the definition — then tap to flip</div>');
+    back.insertAdjacentHTML('beforeend',
+      '<div class="face-label">Definition</div>'+
+      '<div class="definition">'+esc(c.def)+'</div>'+
+      (c.syn? '<div class="syn"><b>Also called</b> &nbsp;'+esc(c.syn)+'</div>':'')+
+      '<div class="hook"><b>💡 Hook ·</b> '+esc(c.hook)+'</div>');
+  } else {
+    front.insertAdjacentHTML('beforeend',
+      '<div class="face-label">Definition</div>'+
+      '<div class="defprompt">'+esc(c.def)+'</div>'+
+      '<div class="prompt">Which term is this? — then tap to flip</div>');
+    back.insertAdjacentHTML('beforeend',
+      '<div class="face-label">Term</div>'+
+      '<div class="answer">'+esc(c.t)+'</div>'+
+      (c.syn? '<div class="syn"><b>Also called</b> &nbsp;'+esc(c.syn)+'</div>':'')+
+      '<div class="hook"><b>💡 Hook ·</b> '+esc(c.hook)+'</div>');
+  }
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, ch=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[ch])); }
+
+function flipCard(){
+  flipped = !flipped;
+  $('#flip').classList.toggle('flipped', flipped);
+  if(flipped && !seenBack){
+    seenBack = true;
+    $('#stillBtn').disabled = false; $('#gotBtn').disabled = false;
+    $('#rateHint').textContent = 'How well did you recall it?';
+  }
+}
+function rate(got){
+  if(!seenBack || !current) return;
+  const c = queue.shift();
+  if(got){
+    c.box++;
+    if(c.box>=TARGET){ learned.add(c.ref.t); saveLearned(); }   // learned!
+    else queue.push(c);                                         // come back later
+  } else {
+    c.box = 0;
+    queue.splice(Math.min(3, queue.length), 0, c);              // come back soon
+  }
+  nextCard();
+}
+function updateCounts(){
+  const mastered = deckSize - queue.length;
+  $('#cMastered').textContent = mastered;
+  $('#cLeft').textContent = queue.length;
+  $('#rail').style.width = (deckSize? (mastered/deckSize*100):0) + '%';
+}
+function finishStudy(){
+  $('#rail').style.width='100%';
+  const total = TERMS.length, got = TERMS.filter(t=>learned.has(t.t)).length;
+  $('#doneTitle').textContent = (got>=total)? 'Every term learned! 🎆' : 'Set complete!';
+  $('#doneText').textContent = (got>=total)
+    ? 'You’ve recalled all 30 Chapter 1 terms. Lock it in: flip the direction, or jump into the quiz to test yourself.'
+    : 'You recalled every card in this set ('+(deckSize)+' terms). Overall you’ve learned '+got+' / '+total+'. Keep going with another set or flip the direction.';
+  show('done');
+}
+
+/* ---- read / browse ---- */
+function buildSheet(){
+  const sheet = $('#sheet'); sheet.innerHTML='';
+  CATS.forEach(cat=>{
+    const wrap = document.createElement('div'); wrap.className='cat';
+    const items = TERMS.filter(t=>t.cat===cat);
+    wrap.innerHTML = '<h3>'+esc(cat)+'</h3><div class="catn">'+items.length+' terms</div>';
+    items.forEach(c=>{
+      const row = document.createElement('div'); row.className='term-row';
+      row.innerHTML =
+        '<div class="t">'+esc(c.t)+ (c.syn? '<span class="badge">'+esc(c.syn)+'</span>':'') +'</div>'+
+        '<div class="d">'+esc(c.def)+'</div>'+
+        '<div class="h">💡 '+esc(c.hook)+'</div>';
+      wrap.appendChild(row);
+    });
+    sheet.appendChild(wrap);
+  });
+}
+
+/* ---- wiring ---- */
+$('#flip').addEventListener('click', flipCard);
+$('#stillBtn').addEventListener('click', ()=> rate(false));
+$('#gotBtn').addEventListener('click', ()=> rate(true));
+$('#startBtn').addEventListener('click', startStudy);
+$('#readBtn').addEventListener('click', ()=>{ buildSheet(); show('read'); });
+$('#readDone').addEventListener('click', startStudy);
+$('#navRead').addEventListener('click', ()=>{ buildSheet(); show('read'); });
+$('#navHome').addEventListener('click', ()=>{ refreshProgressNote(); show('start'); });
+$('#doneAgain').addEventListener('click', startStudy);
+$('#doneFlip').addEventListener('click', ()=>{ dir = (dir==='t2d')?'d2t':'t2d'; [...$('#dirSeg').children].forEach(x=> x.setAttribute('aria-pressed', String(x.dataset.dir===dir))); startStudy(); });
+$('#doneHome').addEventListener('click', ()=>{ refreshProgressNote(); show('start'); });
+
+document.addEventListener('keydown', e=>{
+  if(!screens.study.hidden){
+    if(e.code==='Space' || e.key==='Enter'){ e.preventDefault(); flipCard(); }
+    else if(e.key==='1'){ rate(false); }
+    else if(e.key==='2'){ rate(true); }
+  }
+});
+
+/* init */
+buildCatChips();
+refreshProgressNote();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISTQB CTFL v4.0 — All Chapters · Flashcards (Official Glossary)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:oklch(0.975 0.014 84); --card:oklch(0.995 0.006 84);
+    --ink:oklch(0.245 0.022 196); --ink-2:oklch(0.43 0.02 196); --ink-3:oklch(0.575 0.015 196);
+    --line:oklch(0.9 0.012 196); --line-2:oklch(0.85 0.016 196);
+    --brand:oklch(0.52 0.085 196); --brand-ink:oklch(0.33 0.07 196);
+    --accent:oklch(0.72 0.135 66); --accent-ink:oklch(0.5 0.12 60);
+    --ok:oklch(0.55 0.11 156); --ok-bg:oklch(0.955 0.04 156); --ok-line:oklch(0.78 0.09 156);
+    --no:oklch(0.555 0.16 27); --no-bg:oklch(0.955 0.035 27); --no-line:oklch(0.83 0.1 27);
+    --shadow:0 1px 2px oklch(0.3 0.03 196 / .06), 0 10px 30px oklch(0.3 0.03 196 / .09);
+    --shadow-sm:0 1px 2px oklch(0.3 0.03 196 / .07);
+    --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background-color:var(--paper);
+    background-image:radial-gradient(oklch(0.3 0.04 196 / .05) 1px,transparent 1.5px);background-size:24px 24px;
+    line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .rail{position:fixed;top:0;left:0;right:0;height:4px;z-index:50}
+  .rail__fill{height:100%;width:0%;background:linear-gradient(90deg,var(--brand),var(--ok));transition:width .45s cubic-bezier(.2,.7,.1,1)}
+  .wrap{max-width:760px;margin:0 auto;padding:clamp(1.4rem,4vw,3rem) clamp(1.1rem,4vw,1.6rem) 5rem}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 0 1.6rem}
+  .mark{display:flex;align-items:baseline;gap:.55rem;font-family:var(--serif);font-weight:600}
+  .mark b{color:var(--brand-ink)} .mark span{color:var(--ink-3);font-size:.82rem;font-family:var(--sans);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+  .navlinks{display:flex;gap:.4rem}
+  .overline{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:.9rem}
+  h1.title{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,7vw,3.3rem);line-height:1.03;letter-spacing:-0.02em}
+  h1.title em{font-style:italic;color:var(--brand-ink)}
+  .lede{margin-top:1rem;font-size:clamp(1rem,2.4vw,1.13rem);color:var(--ink-2);max-width:56ch}
+  .src{margin-top:.7rem;font-size:.82rem;color:var(--ink-3)}
+  .src code{font-family:var(--serif);font-style:italic}
+  .progress-note{margin:1.6rem 0;padding:1rem 1.2rem;border:1.5px solid var(--line);border-left:3px solid var(--ok);border-radius:0 14px 14px 0;background:var(--ok-bg);display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+  .progress-note b{font-family:var(--serif)} .progress-note .reset{margin-left:auto;font-size:.82rem;color:var(--ink-3);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .setup{margin:1.8rem 0;display:grid;gap:1.4rem}
+  .field__label{font-size:.82rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.7rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip-btn{font-family:var(--sans);font-size:.9rem;font-weight:500;padding:.5rem .9rem;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer;transition:all .18s ease}
+  .chip-btn:hover{border-color:var(--brand);color:var(--ink)}
+  .chip-btn[aria-pressed="true"]{background:var(--brand-ink);border-color:var(--brand-ink);color:oklch(0.98 0.01 84)}
+  .chip-btn .n{opacity:.65;font-variant-numeric:tabular-nums}
+  .minirow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+  .minirow button{font-size:.8rem;color:var(--brand-ink);background:none;border:none;cursor:pointer;text-decoration:underline}
+  .seg{display:inline-flex;border:1.5px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--card)}
+  .seg button{font-family:var(--sans);font-size:.92rem;font-weight:500;padding:.6rem 1.1rem;border:none;background:transparent;color:var(--ink-2);cursor:pointer;transition:all .16s ease}
+  .seg button[aria-pressed="true"]{background:var(--brand-ink);color:oklch(0.98 0.01 84)}
+  .toggle{display:flex;align-items:center;gap:.7rem;cursor:pointer;user-select:none;font-size:.95rem;color:var(--ink-2)}
+  .toggle input{position:absolute;opacity:0;pointer-events:none}
+  .switch{width:42px;height:24px;border-radius:999px;background:var(--line-2);position:relative;transition:background .2s ease;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);transition:transform .2s cubic-bezier(.2,.7,.1,1)}
+  .toggle input:checked + .switch{background:var(--brand)} .toggle input:checked + .switch::after{transform:translateX(18px)}
+  .btn{font-family:var(--sans);font-size:1rem;font-weight:600;padding:.85rem 1.5rem;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink);cursor:pointer;transition:all .18s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow);border-color:var(--brand)} .btn:active{transform:translateY(0)}
+  .btn.primary{background:var(--brand-ink);border-color:var(--brand-ink);color:oklch(0.98 0.01 84)} .btn.primary:hover{background:var(--brand)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink-3)} .btn.ghost:hover{color:var(--ink);border-color:var(--line-2);box-shadow:none}
+  .btn.small{font-size:.88rem;padding:.5rem .9rem} .btn.big{font-size:1.08rem;padding:1rem 1.9rem}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .cta-row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}
+  .kbd-tip{font-size:.82rem;color:var(--ink-3)} .kbd{font-family:var(--serif);font-size:.78rem;font-weight:600;background:var(--card);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:6px;padding:.08em .42em}
+  .study-head{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+  .counts{display:flex;gap:1.2rem;font-size:.9rem} .counts .c b{font-family:var(--serif);font-size:1.15rem}
+  .counts .mastered b{color:var(--ok)} .counts .learning b{color:var(--accent-ink)}
+  .study-head .chip{font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);background:oklch(0.52 0.085 196 / .12);padding:.3rem .7rem;border-radius:999px;margin-left:auto}
+  .scene{perspective:1600px;margin:.3rem 0 1.4rem}
+  .flip{position:relative;width:100%;min-height:clamp(320px,48vh,440px);transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.1,1);cursor:pointer}
+  .flip.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1.5px solid var(--line-2);border-radius:22px;background:var(--card);box-shadow:var(--shadow);padding:clamp(1.4rem,5vw,2.5rem);display:flex;flex-direction:column;overflow:auto}
+  .face.front{align-items:center;justify-content:center;text-align:center}
+  .face.back{transform:rotateY(180deg);gap:.55rem}
+  .face-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .front .term{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.08;letter-spacing:-0.02em;color:var(--brand-ink);margin:.7rem 0}
+  .front .prompt{font-size:.92rem;color:var(--ink-3);margin-top:.4rem}
+  .front .defprompt{font-family:var(--serif);font-size:clamp(1.2rem,3.4vw,1.6rem);font-weight:500;line-height:1.26;color:var(--ink);margin:.6rem 0}
+  .flip-icon{position:absolute;top:1.1rem;right:1.3rem;font-size:1.05rem;opacity:.38}
+  .back .answer{font-family:var(--serif);font-weight:600;font-size:clamp(1.45rem,4.5vw,2rem);color:var(--brand-ink);line-height:1.1}
+  .back .definition{font-size:clamp(1rem,2.6vw,1.16rem);color:var(--ink);line-height:1.45}
+  .back .meta{font-size:.9rem;color:var(--ink-2)} .back .meta b{color:var(--ink-3);font-weight:600;text-transform:uppercase;font-size:.72rem;letter-spacing:.07em}
+  .back .refs{font-size:.78rem;color:var(--ink-3)}
+  .back .hook{margin-top:auto;padding:.8rem 1rem;border-left:3px solid var(--accent);background:oklch(0.72 0.135 66 / .1);border-radius:0 12px 12px 0;font-size:.95rem;color:var(--ink-2)}
+  .back .hook b{color:var(--accent-ink)}
+  .rate{display:grid;grid-template-columns:1fr 1fr;gap:.8rem} .rate .btn{padding:1rem;font-size:1.02rem}
+  .rate .still{border-color:var(--no-line);color:var(--no);background:var(--no-bg)} .rate .still:hover{border-color:var(--no)}
+  .rate .got{border-color:var(--ok-line);color:#fff;background:var(--ok)} .rate .got:hover{background:oklch(0.5 0.11 156);border-color:var(--ok)}
+  .rate-hint{text-align:center;font-size:.82rem;color:var(--ink-3);margin-top:.9rem}
+  .sheet{display:grid;gap:1.8rem;margin-top:1rem}
+  .sheet .cat h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:.2rem;color:var(--brand-ink)}
+  .sheet .cat .catn{font-size:.8rem;color:var(--ink-3);margin-bottom:.9rem}
+  .term-row{padding:.85rem 1.1rem;border:1.5px solid var(--line);border-left:3px solid var(--brand);border-radius:0 12px 12px 0;background:var(--card);margin-bottom:.55rem}
+  .term-row .t{font-family:var(--serif);font-weight:600;font-size:1.12rem}
+  .term-row .t .badge{font-size:.68rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);background:var(--paper);border:1px solid var(--line-2);border-radius:999px;padding:.1rem .5rem;margin-left:.5rem;vertical-align:middle}
+  .term-row .d{color:var(--ink-2);margin-top:.2rem} .term-row .h{font-size:.88rem;color:var(--accent-ink);margin-top:.4rem}
+  .done{text-align:center;padding:2rem 0}
+  .done .big{font-family:var(--serif);font-size:clamp(3rem,12vw,5rem)} .done h2{font-family:var(--serif);font-size:clamp(1.6rem,5vw,2.2rem);font-weight:600;margin:.4rem 0}
+  .done p{color:var(--ink-2);max-width:42ch;margin:0 auto 1.4rem} .done .cta-row{justify-content:center}
+  [hidden]{display:none !important}
+  .footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-3);text-align:center}
+  @media (max-width:560px){.rate{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.flip{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="rail"><div class="rail__fill" id="rail"></div></div>
+<div class="wrap">
+  <div class="topbar">
+    <div class="mark">ISTQB <b>·</b> <span>CTFL v4.0 · Learn</span></div>
+    <div class="navlinks" id="nav" hidden>
+      <button class="btn ghost small" id="navRead">Read</button>
+      <button class="btn ghost small" id="navHome">Setup</button>
+    </div>
+  </div>
+
+  <main id="screen-start">
+    <p class="overline">All 6 chapters · official glossary terms</p>
+    <h1 class="title">Learn every <em>term</em><br/>on the exam.</h1>
+    <p class="lede">Spaced-repetition flashcards for all <b id="totalCount">97</b> CTFL Foundation keywords. Hard cards keep coming back; a term counts as learned only after two correct recalls. Each card carries an exam memory hook plus official synonyms and source.</p>
+    <p class="src">Definitions: <code id="srcLine">Official ISTQB Glossary</code> · scope: v4.0 syllabus keywords</p>
+
+    <div class="progress-note" id="progNote" hidden>
+      <span>📚 <b id="progText"></b></span>
+      <button class="reset" id="resetBtn">Reset progress</button>
+    </div>
+
+    <div class="setup">
+      <div class="field">
+        <div class="field__label">Pick chapters</div>
+        <div class="chips" id="catChips"></div>
+        <div class="minirow"><button id="selAll">Select all</button><button id="selNone">Clear</button></div>
+      </div>
+      <div class="field">
+        <div class="field__label">Card direction</div>
+        <div class="seg" id="dirSeg">
+          <button data-dir="t2d" aria-pressed="true">Term → Definition</button>
+          <button data-dir="d2t" aria-pressed="false">Definition → Term</button>
+        </div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="skipMastered" /><span class="switch"></span>Skip terms I've already learned</label>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn primary big" id="startBtn">🎴 Start flashcards</button>
+      <button class="btn big" id="readBtn">📖 Read them first</button>
+    </div>
+    <p class="kbd-tip" style="margin-top:1rem"><span class="kbd">Space</span> flip · <span class="kbd">1</span> still learning · <span class="kbd">2</span> got it</p>
+  </main>
+
+  <main id="screen-study" hidden>
+    <div class="study-head">
+      <div class="counts">
+        <div class="c mastered">✓ Learned <b id="cMastered">0</b></div>
+        <div class="c learning">↻ To go <b id="cLeft">0</b></div>
+      </div>
+      <span class="chip" id="cCat">—</span>
+    </div>
+    <div class="scene"><div class="flip" id="flip">
+      <div class="face front" id="front"><span class="flip-icon">⟳</span></div>
+      <div class="face back" id="back"><span class="flip-icon">⟳</span></div>
+    </div></div>
+    <div class="rate">
+      <button class="btn still" id="stillBtn" disabled>↺ Still learning</button>
+      <button class="btn got" id="gotBtn" disabled>✓ Got it</button>
+    </div>
+    <p class="rate-hint" id="rateHint">Try to recall it, then tap the card to check.</p>
+  </main>
+
+  <main id="screen-read" hidden>
+    <p class="overline">Reference sheet · all terms</p>
+    <h1 class="title" style="font-size:clamp(1.8rem,6vw,2.5rem)">Read, then drill.</h1>
+    <div class="sheet" id="sheet"></div>
+    <div class="cta-row" style="margin-top:2rem"><button class="btn primary big" id="readDone">🎴 Start flashcards →</button></div>
+  </main>
+
+  <main id="screen-done" hidden>
+    <div class="done">
+      <div class="big">🎉</div>
+      <h2 id="doneTitle">Set complete!</h2>
+      <p id="doneText"></p>
+      <div class="cta-row">
+        <button class="btn primary" id="doneAgain">Study again</button>
+        <button class="btn" id="doneFlip">Flip direction & study</button>
+        <button class="btn ghost" id="doneHome">Back to setup</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">ISTQB® CTFL v4.0 study aid · definitions from the official ISTQB Glossary (glossary.istqb.org). Unofficial; for learning.</div>
+</div>
+
+<script>
+const DATA = {"chapters": [{"name": "Ch1 — Fundamentals of Testing", "terms": [{"term": "coverage", "abbr": "", "def": "The degree to which specified coverage items are exercised by a test suite, expressed as a percentage.", "syn": ["test coverage"], "see_also": [], "refs": [], "hook": "Always a %. “How much did my tests touch?”"}, {"term": "debugging", "abbr": "", "def": "The process of finding, analyzing and removing the causes of failures in a component or system.", "syn": [], "see_also": [], "refs": [], "hook": "Devs DEBUG to remove the cause. Testers TEST to find it. (a non-testing activity)"}, {"term": "defect", "abbr": "", "def": "An imperfection or deficiency in a work product where it does not meet its requirements or specifications or impairs its intended use.", "syn": ["bug", "fault", "flaw"], "see_also": ["error", "failure"], "refs": ["ISO 24765"], "hook": "The flaw sitting IN the code/document. (bug = fault = flaw)"}, {"term": "error", "abbr": "", "def": "A human action that results in a defect.", "syn": ["mistake"], "see_also": ["defect"], "refs": ["ISO 24765"], "hook": "The HUMAN slip that creates a defect."}, {"term": "failure", "abbr": "", "def": "An event in which a component or system does not meet its requirements within specified limits during its execution.", "syn": ["malfunction"], "see_also": ["defect"], "refs": ["ISO 24765"], "hook": "The EVENT you observe when a defect runs. Chain: Error → Defect → Failure."}, {"term": "quality", "abbr": "", "def": "The degree to which a work product satisfies stated and implied requirements.", "syn": [], "see_also": [], "refs": ["IREB Glossary"], "hook": "Meets stakeholders’ STATED and IMPLIED needs."}, {"term": "quality assurance", "abbr": "QA", "def": "Activities focused on providing confidence that quality requirements will be fulfilled.", "syn": [], "see_also": ["quality management"], "refs": ["ISO 24765"], "hook": "Process-focused & PREVENTIVE. Builds CONFIDENCE. (QA ≠ testing)"}, {"term": "root cause", "abbr": "", "def": "A source of a defect such that if it is removed, the occurrence of the defect type is decreased or removed.", "syn": [], "see_also": [], "refs": ["CMMI"], "hook": "The deepest source — fix it once, prevent many defects."}, {"term": "test analysis", "abbr": "", "def": "The activity that identifies test conditions by analyzing the test basis.", "syn": [], "see_also": [], "refs": [], "hook": "Answers “WHAT to test?” → produces test CONDITIONS."}, {"term": "test basis", "abbr": "", "def": "The body of knowledge used as the basis for test analysis and test design.", "syn": [], "see_also": [], "refs": ["TMap"], "hook": "The SOURCE you derive tests from (specs, requirements)."}, {"term": "test case", "abbr": "", "def": "A set of preconditions, inputs, actions (where applicable), expected results and postconditions, developed based on test conditions.", "syn": [], "see_also": ["test step"], "refs": [], "hook": "Preconditions + inputs + actions + EXPECTED results + postconditions."}, {"term": "test completion", "abbr": "", "def": "The activity that makes testware available for later use, leaves test environments in a satisfactory condition and communicates the results of testing to relevant stakeholders.", "syn": ["test closure"], "see_also": [], "refs": [], "hook": "WRAP-UP: archive testware, tidy environment, report results."}, {"term": "test condition", "abbr": "", "def": "A testable aspect of a component or system that is intended to be tested.", "syn": ["test situation", "test requirement", "test idea"], "see_also": [], "refs": ["ISO 29119-1"], "hook": "A testable ASPECT — the “what”, not yet the “how”."}, {"term": "test control", "abbr": "", "def": "The activity that develops and applies corrective actions to get a test project on track when it deviates from what was planned.", "syn": [], "see_also": ["test management"], "refs": [], "hook": "CORRECTIVE action — steer back on track."}, {"term": "test data", "abbr": "", "def": "Data needed for test execution.", "syn": ["test dataset"], "see_also": [], "refs": [], "hook": "The data you FEED into execution."}, {"term": "test design", "abbr": "", "def": "The activity that derives and specifies test cases from test conditions.", "syn": [], "see_also": [], "refs": [], "hook": "Answers “HOW to test?” → produces test CASES."}, {"term": "test execution", "abbr": "", "def": "The activity that runs a test on a component or system producing actual results.", "syn": [], "see_also": [], "refs": [], "hook": "RUN the tests → produces ACTUAL results."}, {"term": "test implementation", "abbr": "", "def": "The activity that prepares the testware needed for test execution.", "syn": [], "see_also": [], "refs": [], "hook": "PREPARE the testware (data, environment, procedures)."}, {"term": "test monitoring", "abbr": "", "def": "The activity that checks the status of testing activities, identifies any variances from planned or expected, and reports status to stakeholders.", "syn": [], "see_also": ["test management"], "refs": [], "hook": "MEASURE & REPORT status. (no corrective action — that’s control)"}, {"term": "test object", "abbr": "", "def": "The work product to be tested.", "syn": [], "see_also": ["test item"], "refs": [], "hook": "The thing UNDER test. (= test item)"}, {"term": "test objective", "abbr": "", "def": "The purpose for testing.", "syn": ["test goal"], "see_also": [], "refs": [], "hook": "The PURPOSE / goal of testing."}, {"term": "test planning", "abbr": "", "def": "The activity of establishing or updating a test plan.", "syn": [], "see_also": [], "refs": [], "hook": "Define objectives + approach → the test PLAN."}, {"term": "test procedure", "abbr": "", "def": "A sequence of test cases in execution order and any associated actions that may be required to set up the initial preconditions and any wrap-up activities after execution.", "syn": [], "see_also": [], "refs": ["ISO 29119-1"], "hook": "Test cases put in EXECUTION ORDER."}, {"term": "test process", "abbr": "", "def": "A set of test activities performed to achieve a test objective.", "syn": [], "see_also": [], "refs": ["ISO 29119-1"], "hook": "All 8 activities: Plan → Monitor & Control → Analyse → Design → Implement → Execute → Complete."}, {"term": "test result", "abbr": "", "def": "The status of the execution of a test.", "syn": ["outcome", "test outcome", "result"], "see_also": [], "refs": ["ISO 29119-1"], "hook": "The OUTCOME of running a test."}, {"term": "testing", "abbr": "", "def": "The process within the software development lifecycle that evaluates the quality of a component or system and related work products.", "syn": [], "see_also": ["quality control"], "refs": [], "hook": "Evaluates quality. A form of quality CONTROL (product-focused, corrective)."}, {"term": "testware", "abbr": "", "def": "Work products produced during the test process for use in planning, designing, executing, evaluating and reporting on testing.", "syn": [], "see_also": [], "refs": ["ISO 29119-1"], "hook": "All the WORK PRODUCTS testing produces."}, {"term": "traceability", "abbr": "", "def": "The ability to establish explicit relationships between related work products or items within work products.", "syn": [], "see_also": [], "refs": ["IREB Glossary"], "hook": "LINKS between related work products (requirement ↔ case ↔ result)."}, {"term": "validation", "abbr": "", "def": "Confirmation by examination that a work product matches a stakeholder&#039;s needs.", "syn": [], "see_also": [], "refs": [], "hook": "Built the RIGHT thing? → meets user/stakeholder NEEDS."}, {"term": "verification", "abbr": "", "def": "The process of confirming that a work product fulfills its specification.", "syn": [], "see_also": [], "refs": [], "hook": "Built it RIGHT? → meets the SPEC / requirements."}]}, {"name": "Ch2 — Testing Throughout the SDLC", "terms": [{"term": "acceptance testing", "abbr": "", "def": "A test level that focuses on determining whether to accept the system.", "syn": [], "see_also": ["user acceptance testing"], "refs": [], "hook": "Last level — do WE (users) ACCEPT it? Validation-focused."}, {"term": "black-box testing", "abbr": "", "def": "A test approach based on the specification of a component or system.", "syn": ["specification-based testing"], "see_also": [], "refs": [], "hook": "Based on the SPEC / behaviour, not the code."}, {"term": "component integration testing", "abbr": "", "def": "The integration testing of components.", "syn": ["module integration testing"], "see_also": [], "refs": [], "hook": "Test interfaces BETWEEN components."}, {"term": "component testing", "abbr": "", "def": "A test level that focuses on individual hardware or software components.", "syn": ["module testing"], "see_also": [], "refs": [], "hook": "Test ONE module in isolation. (a.k.a. unit testing)"}, {"term": "confirmation testing", "abbr": "", "def": "A type of change-related testing performed after fixing a defect to confirm that a failure caused by that defect does not reoccur.", "syn": ["retesting"], "see_also": [], "refs": [], "hook": "Re-test the SAME thing after a fix — is the defect gone?"}, {"term": "functional testing", "abbr": "", "def": "A test type to determine the functional suitability of a test object.", "syn": [], "see_also": [], "refs": ["ISO 24765"], "hook": "WHAT the system does (the features)."}, {"term": "integration testing", "abbr": "", "def": "A test level that focuses on interactions between components or systems.", "syn": [], "see_also": [], "refs": [], "hook": "Tests the INTERFACES & interactions between things."}, {"term": "maintenance testing", "abbr": "", "def": "A test type that evaluates the effect of changes made to an operational system or its environment.", "syn": [], "see_also": [], "refs": [], "hook": "Testing changes to a system already in production."}, {"term": "non-functional testing", "abbr": "", "def": "A test type to evaluate that a component or system complies with non-functional requirements.", "syn": [], "see_also": [], "refs": [], "hook": "HOW WELL it does it (performance, usability, security…)."}, {"term": "regression testing", "abbr": "", "def": "A type of change-related testing to detect whether defects have been introduced or uncovered in unchanged areas of the software.", "syn": [], "see_also": [], "refs": [], "hook": "Re-test OTHER areas — did the fix break anything?"}, {"term": "shift left", "abbr": "", "def": "A test approach to perform testing and quality assurance activities as early as possible in the software development lifecycle.", "syn": [], "see_also": ["shift right"], "refs": [], "hook": "Test EARLY — push activities earlier in the SDLC."}, {"term": "system integration testing", "abbr": "", "def": "A test level that focuses on the integration of systems.", "syn": [], "see_also": [], "refs": [], "hook": "Test interfaces between SYSTEMS / external services."}, {"term": "system testing", "abbr": "", "def": "A test level that focuses on verifying that a system as a whole meets specified requirements.", "syn": [], "see_also": [], "refs": [], "hook": "Test the WHOLE end-to-end system behaviour."}, {"term": "test level", "abbr": "", "def": "A specific instantiation of a test process.", "syn": ["test stage"], "see_also": [], "refs": [], "hook": "A GROUP of activities: component → integration → system → acceptance."}, {"term": "test type", "abbr": "", "def": "A group of test activities based on specific test objectives aimed at specific characteristics of a component or system.", "syn": [], "see_also": [], "refs": ["TMap"], "hook": "A group aimed at a CHARACTERISTIC: functional, non-functional, etc."}, {"term": "white-box testing", "abbr": "", "def": "A test approach based on the internal structure of a component or system.", "syn": ["clear-box testing", "code-based testing", "glass-box testing", "logic-coverage testing", "logic-driven testing", "structural testing", "structure-based testing"], "see_also": [], "refs": [], "hook": "Based on internal STRUCTURE / code."}]}, {"name": "Ch3 — Static Testing", "terms": [{"term": "anomaly", "abbr": "", "def": "A condition that deviates from expectation.", "syn": [], "see_also": [], "refs": ["ISO 24765"], "hook": "Anything that deviates from expectation (may or may not be a defect)."}, {"term": "dynamic testing", "abbr": "", "def": "A test approach that involves test execution of a test item.", "syn": [], "see_also": ["static testing"], "refs": ["ISO 29119-1"], "hook": "Find defects by RUNNING the software."}, {"term": "formal review", "abbr": "", "def": "A review that follows a defined process with a formally documented output.", "syn": [], "see_also": [], "refs": ["ISO 20246"], "hook": "Defined process + documented results."}, {"term": "informal review", "abbr": "", "def": "A type of review that does not follow a defined process and has no formally documented output.", "syn": [], "see_also": [], "refs": [], "hook": "No formal process, no documented output."}, {"term": "inspection", "abbr": "", "def": "A type of formal review that uses defined team roles and measurement to identify defects in a work product, and improve the review process and the software development process.", "syn": [], "see_also": ["peer review"], "refs": ["ISO 20246"], "hook": "The MOST FORMAL review — roles, metrics, defect logs."}, {"term": "review", "abbr": "", "def": "A type of static testing in which the quality of a work product or process is evaluated by individuals.", "syn": [], "see_also": ["static testing"], "refs": [], "hook": "A static check of a work product by people."}, {"term": "static analysis", "abbr": "", "def": "The automated process of evaluating a component or system without executing it, based on its form, structure, content, or documentation.", "syn": [], "see_also": ["static testing"], "refs": ["ISO 24765"], "hook": "A TOOL analyses code/text without running it."}, {"term": "static testing", "abbr": "", "def": "A test approach that does not involve the execution of a test item.", "syn": [], "see_also": ["dynamic testing", "static analysis", "review"], "refs": [], "hook": "Examine work products WITHOUT executing code."}, {"term": "technical review", "abbr": "", "def": "A formal review by technical experts that examine the quality of a work product and identify discrepancies from specifications and standards.", "syn": [], "see_also": ["peer review"], "refs": ["IEEE 1028"], "hook": "By technical PEERS/experts — reach consensus."}, {"term": "walkthrough", "abbr": "", "def": "A type of formal review in which an author leads members of the review through a work product and the members ask questions and make comments.", "syn": ["structured walkthrough"], "see_also": ["peer review"], "refs": ["ISO 20246"], "hook": "Led by the AUTHOR — find defects, share knowledge."}]}, {"name": "Ch4 — Test Analysis & Design", "terms": [{"term": "acceptance criteria", "abbr": "", "def": "The criteria that a work product must satisfy to be accepted by the stakeholders.", "syn": [], "see_also": [], "refs": ["IREB Glossary"], "hook": "Conditions a work product must meet to be accepted."}, {"term": "acceptance test-driven development", "abbr": "ATDD", "def": "A collaboration-based test-first approach that defines acceptance tests in the stakeholders' domain language.", "syn": [], "see_also": ["specification by example"], "refs": [], "hook": "ATDD — write acceptance tests FIRST, collaboratively."}, {"term": "black-box test technique", "abbr": "", "def": "A test technique based on the specification of a component or system.", "syn": ["black-box test design technique", "specification-based test technique"], "see_also": [], "refs": [], "hook": "Derive tests from the SPEC (no code needed)."}, {"term": "boundary value analysis", "abbr": "BVA", "def": "A black-box test technique in which the test conditions are boundary values.", "syn": [], "see_also": ["domain testing"], "refs": [], "hook": "Bugs hide at EDGES — test min/max boundaries."}, {"term": "branch coverage", "abbr": "", "def": "The coverage of branches in a control flow graph.", "syn": [], "see_also": [], "refs": [], "hook": "% of DECISION outcomes taken. (stronger; 100% branch ⇒ 100% statement)"}, {"term": "checklist-based testing", "abbr": "", "def": "An experience-based test technique in which test cases are designed to exercise the items of a checklist.", "syn": [], "see_also": [], "refs": [], "hook": "Testing guided by a checklist of items to cover."}, {"term": "collaboration-based test approach", "abbr": "", "def": "An approach to testing that focuses on defect avoidance by collaborating among stakeholders.", "syn": [], "see_also": [], "refs": [], "hook": "PREVENT defects through collaboration (e.g., ATDD)."}, {"term": "coverage item", "abbr": "", "def": "An attribute or combination of attributes derived from one or more test conditions by using a test technique.", "syn": [], "see_also": ["coverage criteria"], "refs": [], "hook": "A thing you measure coverage against (e.g., a statement, a branch)."}, {"term": "decision table testing", "abbr": "DTT", "def": "A black-box test technique in which the test conditions are the combinations of conditions and the resulting actions shown in a decision table.", "syn": [], "see_also": [], "refs": ["ISO 29119-4"], "hook": "Combos of conditions → actions. Great for business rules."}, {"term": "equivalence partitioning", "abbr": "EP", "def": "A black-box test technique in which test conditions are equivalence partitions exercised by one representative member of each partition.", "syn": ["partition testing"], "see_also": ["domain testing"], "refs": ["ISO 29119-1"], "hook": "Split inputs into groups that behave the same; test ONE per group."}, {"term": "error guessing", "abbr": "", "def": "A test technique in which the tests conditions are based on the tester's knowledge of past failures or failure modes.", "syn": [], "see_also": [], "refs": ["ISO 29119-1"], "hook": "Anticipate likely mistakes and test for them."}, {"term": "experience-based test technique", "abbr": "", "def": "A test technique based on the tester's experience, knowledge and intuition.", "syn": ["experience-based test design technique", "experience-based technique"], "see_also": [], "refs": [], "hook": "Lean on the tester’s KNOWLEDGE & intuition."}, {"term": "exploratory testing", "abbr": "", "def": "A test approach in which tests are dynamically designed and executed based on tester's knowledge, exploration of a test item, and previous test results.", "syn": [], "see_also": ["test charter"], "refs": ["ISO 29119-1"], "hook": "Simultaneously learn, design & run tests (unscripted)."}, {"term": "state transition testing", "abbr": "", "def": "A black-box test technique in which test conditions are state transitions or sequences of them.", "syn": ["finite state testing"], "see_also": [], "refs": ["ISO 29119-4"], "hook": "Test STATES + the events that move between them."}, {"term": "statement coverage", "abbr": "", "def": "The coverage of executable source statements.", "syn": [], "see_also": [], "refs": [], "hook": "% of CODE STATEMENTS executed. (weaker)"}, {"term": "test technique", "abbr": "", "def": "A procedure used to define test conditions, design test cases, and specify test data.", "syn": ["test design technique"], "see_also": [], "refs": [], "hook": "A procedure to derive / select test cases."}, {"term": "white-box test technique", "abbr": "", "def": "A test technique based on the internal structure of a component or system.", "syn": ["white-box test design technique", "structure-based test technique"], "see_also": [], "refs": [], "hook": "Derive tests from the CODE / structure."}]}, {"name": "Ch5 — Managing Test Activities", "terms": [{"term": "defect management", "abbr": "", "def": "The process of recognizing, recording, classifying, investigating, fixing and disposing of defects.", "syn": [], "see_also": [], "refs": [], "hook": "The whole lifecycle of handling defects."}, {"term": "defect report", "abbr": "", "def": "Documentation of the occurrence, nature, and status of a defect.", "syn": ["bug report"], "see_also": [], "refs": [], "hook": "Documents a defect’s occurrence, nature & status."}, {"term": "entry criteria", "abbr": "", "def": "The set of conditions for officially starting a defined task.", "syn": [], "see_also": ["exit criteria"], "refs": ["Gilb and Graham"], "hook": "Conditions to START a test activity."}, {"term": "exit criteria", "abbr": "", "def": "The set of conditions for officially completing a defined task.", "syn": ["test completion criteria", "completion criteria"], "see_also": ["entry criteria"], "refs": ["Gilb and Graham"], "hook": "Conditions to STOP / call testing done."}, {"term": "product risk", "abbr": "", "def": "A risk that impacts the quality of a product.", "syn": [], "see_also": ["risk"], "refs": [], "hook": "Risk that the PRODUCT is bad (a quality problem)."}, {"term": "project risk", "abbr": "", "def": "A risk that impacts project success.", "syn": [], "see_also": ["risk"], "refs": [], "hook": "Risk to the PROJECT (schedule, resources, management)."}, {"term": "risk", "abbr": "", "def": "A factor that could result in future negative consequences.", "syn": [], "see_also": ["product risk", "project risk"], "refs": [], "hook": "A possible future NEGATIVE event. Risk level = likelihood × impact."}, {"term": "risk analysis", "abbr": "", "def": "The overall process of risk identification and risk assessment.", "syn": [], "see_also": [], "refs": [], "hook": "Identify + assess risks."}, {"term": "risk assessment", "abbr": "", "def": "The process to examine identified risks and determine the risk level.", "syn": [], "see_also": [], "refs": [], "hook": "Judge likelihood & impact of a risk."}, {"term": "risk control", "abbr": "", "def": "The overall process of risk mitigation and risk monitoring.", "syn": [], "see_also": [], "refs": [], "hook": "Mitigate + monitor risks."}, {"term": "risk identification", "abbr": "", "def": "The process of finding, recognizing and describing risks.", "syn": [], "see_also": [], "refs": ["ISO 31000"], "hook": "Find/​list the risks."}, {"term": "risk level", "abbr": "", "def": "The measure of a risk defined by risk impact and risk likelihood.", "syn": ["risk exposure"], "see_also": [], "refs": [], "hook": "Likelihood × impact."}, {"term": "risk management", "abbr": "", "def": "The process for handling risks.", "syn": [], "see_also": [], "refs": ["ISO 24765"], "hook": "The whole cycle: identify → assess → control risks."}, {"term": "risk mitigation", "abbr": "", "def": "The process through which decisions are reached and protective measures are implemented for reducing or maintaining risks to specified levels.", "syn": [], "see_also": [], "refs": [], "hook": "Actions taken to REDUCE a risk."}, {"term": "risk monitoring", "abbr": "", "def": "The activity that checks and reports the status of known risks to stakeholders.", "syn": [], "see_also": [], "refs": [], "hook": "Keep checking whether risks change."}, {"term": "risk-based testing", "abbr": "", "def": "A test approach in which the management, selection, prioritization, and use of test activities and resources are based on corresponding risk types and risk levels.", "syn": [], "see_also": [], "refs": ["ISO 29119-1"], "hook": "Prioritise testing by RISK level."}, {"term": "test approach", "abbr": "", "def": "The manner of implementing test tasks.", "syn": [], "see_also": ["test practice"], "refs": [], "hook": "How the strategy is TAILORED to a specific project."}, {"term": "test completion report", "abbr": "", "def": "A type of test report produced at completion milestones that provides an evaluation of the corresponding test items against exit criteria.", "syn": ["test summary report"], "see_also": [], "refs": [], "hook": "Summary AFTER testing ends. (completion output)"}, {"term": "test plan", "abbr": "", "def": "Documentation that describes test objectives, means and schedule for achieving test coordination.", "syn": [], "see_also": ["master test plan", "level test plan", "test scope"], "refs": ["ISO 29119-1"], "hook": "Documents objectives, scope, schedule & approach."}, {"term": "test progress report", "abbr": "", "def": "A type of periodic test report that includes the progress of test activities against a baseline, risks, and alternatives requiring a decision.", "syn": ["test status report"], "see_also": [], "refs": [], "hook": "Ongoing status DURING testing. (monitoring output)"}, {"term": "test pyramid", "abbr": "", "def": "A graphical model representing the relationship of the amount of testing per level, with more at the bottom than at the top.", "syn": [], "see_also": [], "refs": [], "hook": "Many fast unit tests at the bottom, few UI tests on top."}, {"term": "test strategy", "abbr": "", "def": "A description of how to perform testing to reach test objectives under given circumstances.", "syn": [], "see_also": [], "refs": [], "hook": "GENERIC, org-level description of the test approach."}, {"term": "testing quadrants", "abbr": "", "def": "A classification model of test types/test levels in four quadrants, relating them to two dimensions of test objectives: supporting the product team versus critiquing the product, and technology-facing versus business-facing.", "syn": [], "see_also": [], "refs": [], "hook": "Classifies test types: business/tech × support/critique."}]}, {"name": "Ch6 — Test Tools", "terms": [{"term": "test automation", "abbr": "", "def": "The conversion of test activities to automated operation.", "syn": [], "see_also": [], "refs": ["ISO 2382"], "hook": "Using tools to run test activities automatically."}]}], "short": {"Ch1 — Fundamentals of Testing": "Ch1 · Fundamentals", "Ch2 — Testing Throughout the SDLC": "Ch2 · SDLC", "Ch3 — Static Testing": "Ch3 · Static", "Ch4 — Test Analysis & Design": "Ch4 · Techniques", "Ch5 — Managing Test Activities": "Ch5 · Management", "Ch6 — Test Tools": "Ch6 · Tools"}, "source": "Official ISTQB Glossary (api.glossary.istqb.org/v1)", "scope": "CTFL Foundation v4.0 syllabus keywords"};
+const TARGET = 2;
+const STORE_KEY = 'istqb_ctfl_all_learned_v1';
+
+// flatten
+const TERMS = [];
+DATA.chapters.forEach(ch => ch.terms.forEach(t => TERMS.push({
+  t:t.term, def:t.def, syn:t.syn||[], see:t.see_also||[], refs:t.refs||[], abbr:t.abbr||'', hook:t.hook||'', cat:ch.name
+})));
+const CATS = DATA.chapters.map(c=>c.name);
+const SHORT = DATA.short;
+
+const $ = s => document.querySelector(s);
+const screens = {start:$('#screen-start'),study:$('#screen-study'),read:$('#screen-read'),done:$('#screen-done')};
+let selectedCats = new Set(CATS), dir='t2d', learned=loadLearned();
+let queue=[], deckSize=0, current=null, flipped=false, seenBack=false;
+
+function loadLearned(){ try{ return new Set(JSON.parse(localStorage.getItem(STORE_KEY)||'[]')); }catch(e){ return new Set(); } }
+function saveLearned(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify([...learned])); }catch(e){} }
+function show(n){ for(const k in screens) screens[k].hidden=(k!==n); $('#nav').hidden=(n==='start'); window.scrollTo({top:0}); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+
+$('#totalCount').textContent = TERMS.length;
+$('#srcLine').textContent = DATA.source;
+
+function buildCatChips(){
+  const box=$('#catChips'); box.innerHTML='';
+  CATS.forEach(cat=>{
+    const n=TERMS.filter(t=>t.cat===cat).length;
+    const b=document.createElement('button'); b.className='chip-btn'; b.dataset.cat=cat; b.setAttribute('aria-pressed','true');
+    b.innerHTML=esc(SHORT[cat]||cat)+' <span class="n">'+n+'</span>';
+    b.addEventListener('click',()=>{ const on=b.getAttribute('aria-pressed')==='true'; if(on&&selectedCats.size===1)return; b.setAttribute('aria-pressed',String(!on)); if(on)selectedCats.delete(cat); else selectedCats.add(cat); });
+    box.appendChild(b);
+  });
+}
+function setAll(v){ selectedCats = v? new Set(CATS): new Set([CATS[0]]); [...$('#catChips').children].forEach((b,i)=> b.setAttribute('aria-pressed', String(v|| i===0))); }
+$('#selAll').addEventListener('click',()=>setAll(true));
+$('#selNone').addEventListener('click',()=>{ selectedCats=new Set([CATS[0]]); [...$('#catChips').children].forEach((b,i)=> b.setAttribute('aria-pressed', String(i===0))); });
+function refreshProgressNote(){ const total=TERMS.length, got=TERMS.filter(t=>learned.has(t.t)).length; $('#progNote').hidden=got===0; $('#progText').textContent='You’ve learned '+got+' / '+total+' so far.'; }
+$('#dirSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; dir=b.dataset.dir; [...$('#dirSeg').children].forEach(x=>x.setAttribute('aria-pressed',String(x===b))); });
+$('#resetBtn').addEventListener('click',()=>{ learned=new Set(); saveLearned(); refreshProgressNote(); });
+
+function startStudy(){
+  let pool=TERMS.filter(t=>selectedCats.has(t.cat));
+  if($('#skipMastered').checked) pool=pool.filter(t=>!learned.has(t.t));
+  if(pool.length===0){ alert('Nothing to study — adjust your chapter selection or turn off “skip”.'); return; }
+  queue=shuffle(pool.map(t=>({ref:t,box:0}))); deckSize=queue.length; show('study'); nextCard();
+}
+function nextCard(){
+  updateCounts();
+  if(queue.length===0){ finishStudy(); return; }
+  current=queue[0]; flipped=false; seenBack=false;
+  $('#flip').classList.remove('flipped');
+  $('#stillBtn').disabled=true; $('#gotBtn').disabled=true;
+  $('#rateHint').textContent='Try to recall it, then tap the card to check.';
+  $('#cCat').textContent=SHORT[current.ref.cat]||current.ref.cat;
+  renderFaces(current.ref);
+}
+function metaLines(c){
+  let h='';
+  if(c.abbr) h+='<div class="meta"><b>Abbrev</b> &nbsp;'+esc(c.abbr)+'</div>';
+  if(c.syn&&c.syn.length) h+='<div class="meta"><b>Also called</b> &nbsp;'+esc(c.syn.join(', '))+'</div>';
+  if(c.see&&c.see.length) h+='<div class="meta"><b>See also</b> &nbsp;'+esc(c.see.join(', '))+'</div>';
+  if(c.refs&&c.refs.length) h+='<div class="refs">Source: '+esc(c.refs.join('; '))+'</div>';
+  return h;
+}
+function renderFaces(c){
+  const front=$('#front'), back=$('#back');
+  front.innerHTML='<span class="flip-icon">⟳</span>'; back.innerHTML='<span class="flip-icon">⟳</span>';
+  const hook = c.hook? '<div class="hook"><b>💡 Hook ·</b> '+esc(c.hook)+'</div>':'';
+  if(dir==='t2d'){
+    front.insertAdjacentHTML('beforeend','<div class="face-label">Term</div><div class="term">'+esc(c.t)+'</div><div class="prompt">Recall the definition — then tap to flip</div>');
+    back.insertAdjacentHTML('beforeend','<div class="face-label">Definition</div><div class="definition">'+esc(c.def)+'</div>'+metaLines(c)+hook);
+  } else {
+    front.insertAdjacentHTML('beforeend','<div class="face-label">Definition</div><div class="defprompt">'+esc(c.def)+'</div><div class="prompt">Which term is this? — then tap to flip</div>');
+    back.insertAdjacentHTML('beforeend','<div class="face-label">Term</div><div class="answer">'+esc(c.t)+'</div>'+metaLines(c)+hook);
+  }
+}
+function flipCard(){ flipped=!flipped; $('#flip').classList.toggle('flipped',flipped); if(flipped&&!seenBack){ seenBack=true; $('#stillBtn').disabled=false; $('#gotBtn').disabled=false; $('#rateHint').textContent='How well did you recall it?'; } }
+function rate(got){
+  if(!seenBack||!current)return;
+  const c=queue.shift();
+  if(got){ c.box++; if(c.box>=TARGET){ learned.add(c.ref.t); saveLearned(); } else queue.push(c); }
+  else { c.box=0; queue.splice(Math.min(3,queue.length),0,c); }
+  nextCard();
+}
+function updateCounts(){ const m=deckSize-queue.length; $('#cMastered').textContent=m; $('#cLeft').textContent=queue.length; $('#rail').style.width=(deckSize?(m/deckSize*100):0)+'%'; }
+function finishStudy(){
+  $('#rail').style.width='100%';
+  const total=TERMS.length, got=TERMS.filter(t=>learned.has(t.t)).length;
+  $('#doneTitle').textContent = got>=total? 'Every term learned! 🎆':'Set complete!';
+  $('#doneText').textContent = got>=total
+    ? 'You’ve recalled all '+total+' CTFL keywords. Lock it in: flip the direction, or test yourself in the quiz.'
+    : 'You recalled every card in this set ('+deckSize+' terms). Overall you’ve learned '+got+' / '+total+'. Pick more chapters or flip direction to keep going.';
+  show('done');
+}
+function buildSheet(){
+  const sheet=$('#sheet'); sheet.innerHTML='';
+  DATA.chapters.forEach(ch=>{
+    const wrap=document.createElement('div'); wrap.className='cat';
+    wrap.innerHTML='<h3>'+esc(ch.name)+'</h3><div class="catn">'+ch.terms.length+' terms</div>';
+    ch.terms.forEach(c=>{
+      const row=document.createElement('div'); row.className='term-row';
+      const badge=(c.syn&&c.syn.length)? '<span class="badge">'+esc(c.syn.join(', '))+'</span>':'';
+      const hook=c.hook? '<div class="h">💡 '+esc(c.hook)+'</div>':'';
+      row.innerHTML='<div class="t">'+esc(c.term)+badge+'</div><div class="d">'+esc(c.def)+'</div>'+hook;
+      wrap.appendChild(row);
+    });
+    sheet.appendChild(wrap);
+  });
+}
+$('#flip').addEventListener('click',flipCard);
+$('#stillBtn').addEventListener('click',()=>rate(false));
+$('#gotBtn').addEventListener('click',()=>rate(true));
+$('#startBtn').addEventListener('click',startStudy);
+$('#readBtn').addEventListener('click',()=>{ buildSheet(); show('read'); });
+$('#readDone').addEventListener('click',startStudy);
+$('#navRead').addEventListener('click',()=>{ buildSheet(); show('read'); });
+$('#navHome').addEventListener('click',()=>{ refreshProgressNote(); show('start'); });
+$('#doneAgain').addEventListener('click',startStudy);
+$('#doneFlip').addEventListener('click',()=>{ dir=(dir==='t2d')?'d2t':'t2d'; [...$('#dirSeg').children].forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.dir===dir))); startStudy(); });
+$('#doneHome').addEventListener('click',()=>{ refreshProgressNote(); show('start'); });
+document.addEventListener('keydown',e=>{ if(!screens.study.hidden){ if(e.code==='Space'||e.key==='Enter'){ e.preventDefault(); flipCard(); } else if(e.key==='1'){ rate(false); } else if(e.key==='2'){ rate(true); } } });
+buildCatChips(); refreshProgressNote();
+</script>
+</body>
+</html>

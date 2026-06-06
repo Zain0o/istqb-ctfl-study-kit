@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISTQB Foundation · Ch.1 Fundamentals — Interactive Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper: oklch(0.975 0.014 84);
+    --card: oklch(0.995 0.006 84);
+    --ink: oklch(0.245 0.022 196);
+    --ink-2: oklch(0.43 0.02 196);
+    --ink-3: oklch(0.575 0.015 196);
+    --line: oklch(0.9 0.012 196);
+    --line-2: oklch(0.85 0.016 196);
+    --brand: oklch(0.52 0.085 196);
+    --brand-ink: oklch(0.33 0.07 196);
+    --accent: oklch(0.72 0.135 66);
+    --accent-ink: oklch(0.5 0.12 60);
+    --ok: oklch(0.55 0.11 156);
+    --ok-bg: oklch(0.955 0.04 156);
+    --ok-line: oklch(0.78 0.09 156);
+    --no: oklch(0.555 0.16 27);
+    --no-bg: oklch(0.955 0.035 27);
+    --no-line: oklch(0.83 0.1 27);
+    --shadow: 0 1px 2px oklch(0.3 0.03 196 / .06), 0 8px 24px oklch(0.3 0.03 196 / .08);
+    --shadow-sm: 0 1px 2px oklch(0.3 0.03 196 / .07);
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    font-family: var(--sans);
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(oklch(0.3 0.04 196 / .05) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* top progress rail */
+  .rail{ position: fixed; top: 0; left: 0; right: 0; height: 4px; background: transparent; z-index: 50; }
+  .rail__fill{ height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand), var(--accent)); transition: width .5s cubic-bezier(.2,.7,.1,1); }
+
+  .wrap{ max-width: 760px; margin: 0 auto; padding: clamp(1.4rem, 4vw, 3rem) clamp(1.1rem, 4vw, 1.6rem) 5rem; }
+
+  .topbar{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0 1.6rem; }
+  .mark{ display: flex; align-items: baseline; gap: .55rem; font-family: var(--serif); font-weight: 600; letter-spacing: .01em; }
+  .mark b{ color: var(--brand-ink); }
+  .mark span{ color: var(--ink-3); font-size: .82rem; font-family: var(--sans); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .mini{ font-size: .8rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .overline{ font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: .9rem; }
+
+  h1.title{ font-family: var(--serif); font-weight: 600; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: -0.02em; }
+  h1.title em{ font-style: italic; color: var(--brand-ink); }
+  .lede{ margin-top: 1.1rem; font-size: clamp(1rem, 2.4vw, 1.18rem); color: var(--ink-2); max-width: 52ch; }
+
+  .meta-row{ display: flex; flex-wrap: wrap; gap: 1.4rem; margin: 1.8rem 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat b{ font-family: var(--serif); font-size: 1.5rem; font-weight: 600; display: block; line-height: 1; color: var(--brand-ink); }
+  .stat span{ font-size: .8rem; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+
+  .setup{ margin: 2rem 0 1.6rem; display: grid; gap: 1.3rem; }
+  .field__label{ font-size: .82rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .7rem; }
+  .chips{ display: flex; flex-wrap: wrap; gap: .55rem; }
+  .chip-btn{ font-family: var(--sans); font-size: .92rem; font-weight: 500; padding: .55rem .95rem; border-radius: 999px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink-2); cursor: pointer; transition: all .18s ease; }
+  .chip-btn:hover{ border-color: var(--brand); color: var(--ink); }
+  .chip-btn[aria-pressed="true"]{ background: var(--brand-ink); border-color: var(--brand-ink); color: oklch(0.98 0.01 84); }
+
+  .toggle{ display: flex; align-items: center; gap: .7rem; cursor: pointer; user-select: none; font-size: .95rem; color: var(--ink-2); }
+  .toggle input{ position: absolute; opacity: 0; pointer-events: none; }
+  .switch{ width: 42px; height: 24px; border-radius: 999px; background: var(--line-2); position: relative; transition: background .2s ease; flex: none; }
+  .switch::after{ content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow-sm); transition: transform .2s cubic-bezier(.2,.7,.1,1); }
+  .toggle input:checked + .switch{ background: var(--brand); }
+  .toggle input:checked + .switch::after{ transform: translateX(18px); }
+  .toggle input:focus-visible + .switch{ outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  .btn{ font-family: var(--sans); font-size: 1rem; font-weight: 600; padding: .85rem 1.5rem; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; transition: all .18s ease; }
+  .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .btn:active{ transform: translateY(0); }
+  .btn.primary{ background: var(--brand-ink); border-color: var(--brand-ink); color: oklch(0.98 0.01 84); }
+  .btn.primary:hover{ background: var(--brand); }
+  .btn.ghost{ background: transparent; border-color: transparent; color: var(--ink-3); }
+  .btn.ghost:hover{ color: var(--ink); box-shadow: none; border-color: var(--line-2); }
+  .btn.big{ font-size: 1.08rem; padding: 1rem 2rem; }
+  .btn:disabled{ opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .start-cta{ margin-top: .6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .kbd-tip{ font-size: .82rem; color: var(--ink-3); }
+  .kbd{ font-family: var(--serif); font-size: .78rem; font-weight: 600; background: var(--card); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; padding: .08em .42em; color: var(--ink-2); }
+
+  /* quiz */
+  .qhead{ display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
+  .qcount{ font-size: .85rem; color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+  .qcount b{ color: var(--ink); font-weight: 600; }
+  .chip{ font-size: .74rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--brand-ink); background: oklch(0.52 0.085 196 / .12); padding: .3rem .7rem; border-radius: 999px; }
+  .streak{ margin-left: auto; font-size: .85rem; font-weight: 600; color: var(--accent-ink); opacity: 0; transition: opacity .3s ease; }
+  .streak.show{ opacity: 1; }
+
+  .qtext{ font-family: var(--serif); font-size: clamp(1.35rem, 3.6vw, 1.85rem); font-weight: 500; line-height: 1.22; letter-spacing: -0.01em; margin-bottom: 1.6rem; }
+  .qtext code{ font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--accent-ink); background: oklch(0.72 0.135 66 / .14); padding: 0 .25em; border-radius: 4px; }
+
+  .scenario{ border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1.1rem; margin-bottom: 1.4rem; font-size: 1.05rem; color: var(--ink-2); font-style: italic; }
+
+  .opts{ display: grid; gap: .7rem; }
+  .opt{ display: flex; gap: .9rem; align-items: flex-start; width: 100%; text-align: left; padding: .95rem 1.05rem; border: 1.5px solid var(--line-2); border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font-family: var(--sans); font-size: 1.02rem; line-height: 1.4; transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease; opacity: 0; transform: translateY(7px); animation: rise .45s forwards; }
+  @keyframes rise{ to{ opacity: 1; transform: none; } }
+  .opt:not(:disabled):hover{ border-color: var(--brand); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .opt:disabled{ cursor: default; }
+  .opt .badge{ flex: none; width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--line-2); display: grid; place-items: center; font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink-2); transition: all .16s ease; }
+  .opt:not(:disabled):hover .badge{ border-color: var(--brand); color: var(--brand-ink); }
+  .opt .otext{ padding-top: .12rem; }
+  .opt .res{ margin-left: auto; font-weight: 700; font-size: 1.15rem; padding-top: .05rem; opacity: 0; transform: scale(.6); }
+  .opt.correct{ border-color: var(--ok-line); background: var(--ok-bg); }
+  .opt.correct .badge{ background: var(--ok); border-color: var(--ok); color: oklch(0.99 0.01 156); }
+  .opt.correct .res{ color: var(--ok); opacity: 1; transform: scale(1); transition: all .3s cubic-bezier(.2,1.3,.4,1); }
+  .opt.wrong{ border-color: var(--no-line); background: var(--no-bg); }
+  .opt.wrong .badge{ background: var(--no); border-color: var(--no); color: oklch(0.99 0.01 27); }
+  .opt.wrong .res{ color: var(--no); opacity: 1; transform: scale(1); transition: all .3s cubic-bezier(.2,1.3,.4,1); }
+
+  /* true/false pills */
+  .tf{ display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .tf .opt{ justify-content: center; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; padding: 1.3rem; }
+  .tf .opt .otext{ padding-top: 0; }
+
+  /* fill in the blank */
+  .fill{ display: flex; gap: .7rem; flex-wrap: wrap; }
+  .fill input{ flex: 1; min-width: 220px; font-family: var(--sans); font-size: 1.1rem; padding: .85rem 1.1rem; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink); transition: border-color .16s ease, box-shadow .16s ease; }
+  .fill input:focus{ outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px oklch(0.52 0.085 196 / .15); }
+  .fill input.correct{ border-color: var(--ok-line); background: var(--ok-bg); }
+  .fill input.wrong{ border-color: var(--no-line); background: var(--no-bg); }
+  .hint{ font-size: .82rem; color: var(--ink-3); margin-top: .7rem; }
+
+  /* matching */
+  .match{ display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; align-items: start; }
+  .match__col h4{ font-size: .76rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .7rem; }
+  .match__col{ display: grid; gap: .6rem; }
+  .mterm, .mdef{ display: flex; gap: .7rem; align-items: flex-start; padding: .8rem .9rem; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--card); cursor: pointer; font-size: .98rem; line-height: 1.35; transition: all .16s ease; text-align: left; width: 100%; color: var(--ink); }
+  .mterm:not(:disabled):hover, .mdef:not(:disabled):hover{ border-color: var(--brand); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .mterm.active{ border-color: var(--accent); background: oklch(0.72 0.135 66 / .1); box-shadow: 0 0 0 3px oklch(0.72 0.135 66 / .18); }
+  .num{ flex: none; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-family: var(--serif); font-weight: 600; font-size: .9rem; background: var(--brand-ink); color: oklch(0.98 0.01 84); }
+  .mdef .num{ background: var(--line-2); color: var(--ink-3); }
+  .mdef.assigned .num{ background: var(--accent); color: oklch(0.99 0.01 66); }
+  .mterm.correct, .mdef.correct{ border-color: var(--ok-line); background: var(--ok-bg); }
+  .mterm.wrong, .mdef.wrong{ border-color: var(--no-line); background: var(--no-bg); }
+  .mdef.correct .num{ background: var(--ok); color: #fff; }
+  .mdef.wrong .num{ background: var(--no); color: #fff; }
+  .match-check{ margin-top: 1.1rem; }
+
+  /* explanation */
+  .explain{ display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.1,1); margin-top: 1.3rem; }
+  .explain.open{ grid-template-rows: 1fr; }
+  .explain__inner{ overflow: hidden; }
+  .explain__card{ border-left: 3px solid var(--brand); background: oklch(0.52 0.085 196 / .06); border-radius: 0 12px 12px 0; padding: .95rem 1.1rem; }
+  .explain__tag{ font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .35rem; }
+  .explain__tag.ok{ color: var(--ok); }
+  .explain__tag.no{ color: var(--no); }
+  .explain__body{ font-size: .98rem; color: var(--ink-2); }
+  .explain__body b{ color: var(--ink); }
+
+  .actions{ display: flex; align-items: center; gap: .8rem; margin-top: 1.8rem; }
+  .actions .spacer{ flex: 1; }
+
+  /* results */
+  .score{ font-family: var(--serif); font-weight: 600; font-size: clamp(4rem, 18vw, 8rem); line-height: .9; letter-spacing: -0.03em; color: var(--brand-ink); }
+  .score i{ font-style: normal; color: var(--ink-3); font-size: .35em; }
+  .verdict{ font-family: var(--serif); font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 500; margin: 1rem 0 .4rem; max-width: 26ch; line-height: 1.2; }
+  .pct{ font-size: 1rem; color: var(--ink-2); }
+  .breakdown{ display: flex; gap: 1.6rem; flex-wrap: wrap; margin: 1.8rem 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bd b{ font-family: var(--serif); font-size: 1.6rem; font-weight: 600; display: block; line-height: 1; }
+  .bd.ok b{ color: var(--ok); } .bd.no b{ color: var(--no); }
+  .bd span{ font-size: .8rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+  .result-actions{ display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.4rem; }
+
+  .review{ margin-top: 2.4rem; display: grid; gap: 1rem; }
+  .review h3{ font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin-bottom: .4rem; }
+  .rev-item{ border: 1.5px solid var(--line); border-left: 3px solid var(--no); border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; background: var(--card); }
+  .rev-q{ font-weight: 600; margin-bottom: .5rem; }
+  .rev-line{ font-size: .94rem; margin-bottom: .25rem; }
+  .rev-line .lbl{ color: var(--ink-3); }
+  .rev-yours{ color: var(--no); font-weight: 600; }
+  .rev-correct{ color: var(--ok); font-weight: 600; }
+  .rev-ex{ font-size: .92rem; color: var(--ink-2); margin-top: .55rem; padding-top: .55rem; border-top: 1px solid var(--line); }
+
+  [hidden]{ display: none !important; }
+
+  .footer{ margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--ink-3); text-align: center; }
+
+  @media (max-width: 560px){
+    .match{ grid-template-columns: 1fr; }
+    .match__col.defs{ margin-top: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="rail"><div class="rail__fill" id="rail"></div></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="mark">ISTQB <b>·</b> <span>Foundation v4.0</span></div>
+    <div class="mini" id="topMeta" hidden></div>
+  </div>
+
+  <!-- ===================== START ===================== -->
+  <main id="screen-start">
+    <p class="overline">Chapter 1 · Fundamentals of Testing</p>
+    <h1 class="title">Know the <em>words</em>,<br/>pass the exam.</h1>
+    <p class="lede">An interactive drill on every Chapter&nbsp;1 keyword — defect vs. error vs. failure, the test process, verification vs. validation, and the rest. Instant feedback and a short explanation on every question.</p>
+
+    <div class="meta-row">
+      <div class="stat"><b id="totalQ">52</b><span>questions</span></div>
+      <div class="stat"><b>6</b><span>formats</span></div>
+      <div class="stat"><b>100%</b><span>terminology</span></div>
+    </div>
+
+    <div class="setup">
+      <div class="field">
+        <div class="field__label">Choose a run</div>
+        <div class="chips" id="modeChips">
+          <button class="chip-btn" data-mode="full" aria-pressed="true">Full run · all questions</button>
+          <button class="chip-btn" data-mode="quick" aria-pressed="false">Quick 20 · random</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field__label">Options</div>
+        <div class="chips" style="gap:1.3rem">
+          <label class="toggle"><input type="checkbox" id="shufQ" checked /><span class="switch"></span>Shuffle question order</label>
+          <label class="toggle"><input type="checkbox" id="shufO" checked /><span class="switch"></span>Shuffle answer choices</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-cta">
+      <button class="btn primary big" id="startBtn">Start quiz →</button>
+      <span class="kbd-tip">Answer with <span class="kbd">1</span>–<span class="kbd">4</span>, advance with <span class="kbd">Enter</span></span>
+    </div>
+  </main>
+
+  <!-- ===================== QUIZ ===================== -->
+  <main id="screen-quiz" hidden>
+    <div class="qhead">
+      <span class="qcount">Question <b id="qNow">1</b> / <span id="qTotal">52</span></span>
+      <span class="chip" id="qCat">Category</span>
+      <span class="streak" id="streak">🔥 Streak ×0</span>
+    </div>
+    <div id="qbody"></div>
+    <div class="actions">
+      <button class="btn ghost" id="skipBtn">Skip / Reveal</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="nextBtn" hidden>Next →</button>
+    </div>
+  </main>
+
+  <!-- ===================== RESULTS ===================== -->
+  <main id="screen-results" hidden>
+    <p class="overline">Your result</p>
+    <div class="score"><span id="scoreNum">0</span><i>/<span id="scoreTot">52</span></i></div>
+    <p class="verdict" id="verdict"></p>
+    <p class="pct" id="pctLine"></p>
+
+    <div class="breakdown">
+      <div class="bd ok"><b id="bdOk">0</b><span>correct</span></div>
+      <div class="bd no"><b id="bdNo">0</b><span>missed</span></div>
+      <div class="bd"><b id="bdPct">0%</b><span>score</span></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn primary" id="retryBtn">Restart</button>
+      <button class="btn" id="retryWrongBtn">Retry missed only</button>
+      <button class="btn ghost" id="reviewBtn">Show review ↓</button>
+    </div>
+
+    <div class="review" id="review" hidden></div>
+  </main>
+
+  <div class="footer">ISTQB® Certified Tester Foundation Level (CTFL) v4.0 — study aid · Chapter 1</div>
+</div>
+
+<script>
+/* ============================ QUESTION BANK ============================ */
+const BANK = [
+  // ---------- Error / Defect / Failure ----------
+  { type:'mc', cat:'Error · Defect · Failure',
+    q:'A developer types <code>x = y + 1</code> when they meant <code>x = y − 1</code>. What is the act of typing the wrong thing?',
+    options:['Failure','Defect','Error','Root cause'], answer:2,
+    ex:'An <b>error</b> (mistake) is the human action that produces an incorrect result. It leads to a defect in the code.' },
+  { type:'mc', cat:'Error · Defect · Failure',
+    q:'The program crashes when a user clicks “Submit”. The crash itself is a…',
+    options:['Error','Defect','Failure','Mistake'], answer:2,
+    ex:'A <b>failure</b> is the observable event where the system does not perform a required function within limits.' },
+  { type:'mc', cat:'Error · Defect · Failure',
+    q:'The faulty line of code that caused that crash is a…',
+    options:['Failure','Defect','Error','Test condition'], answer:1,
+    ex:'A <b>defect</b> (bug / fault) is the imperfection in the work product that can cause a failure when executed.' },
+  { type:'mc', cat:'Error · Defect · Failure',
+    q:'What is the correct cause-and-effect chain?',
+    options:['Defect → Error → Failure','Error → Defect → Failure','Failure → Defect → Error','Error → Failure → Defect'], answer:1,
+    ex:'A human <b>error</b> introduces a <b>defect</b>, which when executed may cause a <b>failure</b>.' },
+  { type:'mc', cat:'Error · Defect · Failure',
+    q:'The source of a defect that, if removed, decreases or removes that defect type, is the…',
+    options:['Error','Failure','Root cause','Trigger'], answer:2,
+    ex:'A <b>root cause</b> is the underlying source — fixing it prevents whole classes of defects (reference: CMMI).' },
+
+  // ---------- Verification & Validation ----------
+  { type:'mc', cat:'Verification & Validation',
+    q:'“Are we building the product <em>right</em>?” (does it meet the spec) refers to…',
+    options:['Validation','Verification','Quality assurance','Debugging'], answer:1,
+    ex:'<b>Verification</b> = objective evidence that specified requirements have been fulfilled — building it right.' },
+  { type:'mc', cat:'Verification & Validation',
+    q:'“Are we building the <em>right</em> product?” (does it meet the user’s need) refers to…',
+    options:['Verification','Validation','Testing','Test analysis'], answer:1,
+    ex:'<b>Validation</b> = confirmation that the work product matches a stakeholder’s needs — building the right thing.' },
+
+  // ---------- QA & Debugging ----------
+  { type:'mc', cat:'QA & Debugging',
+    q:'Quality Assurance (QA) is primarily focused on…',
+    options:['Finding defects in the code','Executing test cases','Providing confidence that quality requirements will be fulfilled','Removing defects from software'], answer:2,
+    ex:'<b>QA</b> is process-oriented: it provides <b>confidence</b> that quality requirements will be fulfilled (prevention).' },
+  { type:'mc', cat:'QA & Debugging',
+    q:'Debugging is typically performed by…',
+    options:['Testers, to find defects','Developers, to find, analyze and remove the causes of failures','QA managers, to provide confidence','Stakeholders, to validate requirements'], answer:1,
+    ex:'<b>Debugging</b> is a development activity: find, analyze and remove the cause of a failure. Testing finds failures; debugging fixes their cause.' },
+
+  // ---------- Test Process activities ----------
+  { type:'mc', cat:'Test Process',
+    q:'Which activity identifies <em>what</em> to test (the testable aspects) by analyzing the test basis?',
+    options:['Test design','Test implementation','Test analysis','Test execution'], answer:2,
+    ex:'<b>Test analysis</b> identifies <b>test conditions</b> from the test basis — the “what to test”.' },
+  { type:'mc', cat:'Test Process',
+    q:'Which activity derives and specifies the actual test cases from test conditions?',
+    options:['Test analysis','Test design','Test implementation','Test planning'], answer:1,
+    ex:'<b>Test design</b> turns test conditions into concrete <b>test cases</b> — the “how to test”.' },
+  { type:'mc', cat:'Test Process',
+    q:'Which activity prepares the testware (e.g. test data, environment, procedures) needed to run tests?',
+    options:['Test design','Test implementation','Test execution','Test completion'], answer:1,
+    ex:'<b>Test implementation</b> prepares everything needed for execution, based on analysis and design.' },
+  { type:'mc', cat:'Test Process',
+    q:'Which activity checks the status of testing, finds variances from the plan, and reports to stakeholders?',
+    options:['Test control','Test monitoring','Test planning','Test completion'], answer:1,
+    ex:'<b>Test monitoring</b> = observe & report. It does <b>not</b> take corrective action — that’s control.' },
+  { type:'mc', cat:'Test Process',
+    q:'Which activity develops and applies corrective actions to get testing back on track?',
+    options:['Test monitoring','Test control','Test analysis','Test completion'], answer:1,
+    ex:'<b>Test control</b> acts on what monitoring reveals — corrective actions to realign with the plan.' },
+
+  // ---------- Test artifacts / objects ----------
+  { type:'mc', cat:'Test Artifacts',
+    q:'The body of knowledge used as the basis for test analysis and design is the…',
+    options:['Test basis','Test object','Test condition','Testware'], answer:0,
+    ex:'The <b>test basis</b> is the source of information you derive tests from (e.g. requirements, specs).' },
+  { type:'mc', cat:'Test Artifacts',
+    q:'The work product that is being tested is called the…',
+    options:['Test basis','Test object','Test case','Test data'], answer:1,
+    ex:'The <b>test object</b> (a.k.a. test item) is the thing under test.' },
+  { type:'mc', cat:'Test Artifacts',
+    q:'A set of preconditions, inputs, actions, expected results and postconditions is a…',
+    options:['Test condition','Test procedure','Test case','Test basis'], answer:2,
+    ex:'That precise definition is a <b>test case</b>, developed from test conditions.' },
+  { type:'mc', cat:'Test Artifacts',
+    q:'A sequence of test cases in execution order (plus any setup/wrap-up steps) is a…',
+    options:['Test case','Test procedure','Test condition','Test plan'], answer:1,
+    ex:'A <b>test procedure</b> orders test cases for execution (reference: ISO 29119-1).' },
+  { type:'mc', cat:'Test Artifacts',
+    q:'Coverage is always expressed as…',
+    options:['A number of defects','A percentage','A pass/fail value','A risk score'], answer:1,
+    ex:'<b>Coverage</b> = degree to which coverage items are exercised by a test suite, as a <b>percentage</b>.' },
+  { type:'mc', cat:'Test Artifacts',
+    q:'Traceability is the ability to…',
+    options:['Track defects over time','Establish explicit relationships between related work products','Monitor execution progress','Identify root causes of failures'], answer:1,
+    ex:'<b>Traceability</b> links related work products (e.g. requirement → test condition → test case → result).' },
+
+  // ---------- True / False ----------
+  { type:'tf', cat:'QA & Debugging',
+    q:'Debugging is normally performed by testers rather than developers.',
+    answer:false,
+    ex:'False — <b>developers</b> debug to remove the cause of a failure. Testers test to find failures.' },
+  { type:'tf', cat:'Error · Defect · Failure',
+    q:'A defect is the result of an error (a human mistake).',
+    answer:true,
+    ex:'True — an <b>error</b> leads to a <b>defect</b>, which may later cause a <b>failure</b>.' },
+  { type:'tf', cat:'Error · Defect · Failure',
+    q:'Every defect will always cause a failure.',
+    answer:false,
+    ex:'False — a defect may stay dormant and never be executed, so it may never cause a failure.' },
+  { type:'tf', cat:'Verification & Validation',
+    q:'Verification confirms specified requirements are fulfilled; validation confirms stakeholder needs are met.',
+    answer:true,
+    ex:'True — verification = built right (to spec); validation = built the right thing (to need).' },
+  { type:'tf', cat:'Test Process',
+    q:'Test monitoring includes applying corrective actions to get the project back on track.',
+    answer:false,
+    ex:'False — monitoring only checks and reports. Applying corrective action is <b>test control</b>.' },
+  { type:'tf', cat:'Test Process',
+    q:'Test completion includes archiving testware and communicating results to stakeholders.',
+    answer:true,
+    ex:'True — completion makes testware available for later use and reports outcomes.' },
+  { type:'tf', cat:'Test Artifacts',
+    q:'A test condition and a test case are the same thing.',
+    answer:false,
+    ex:'False — a <b>condition</b> is a testable aspect (what); a <b>case</b> has inputs & expected results (how).' },
+  { type:'tf', cat:'Test Artifacts',
+    q:'Testware includes work products such as test cases, test data, test scripts and test reports.',
+    answer:true,
+    ex:'True — <b>testware</b> = work products produced during the test process (ISO 29119-1).' },
+  { type:'tf', cat:'Test Process',
+    q:'The test process consists of planning, monitoring, control, analysis, design, implementation, execution and completion.',
+    answer:true,
+    ex:'True — those are the eight interrelated test process activities.' },
+  { type:'tf', cat:'Quality',
+    q:'Quality is defined solely by the development team’s internal standards.',
+    answer:false,
+    ex:'False — <b>quality</b> is the degree to which a product satisfies stakeholders’ stated and implied needs.' },
+
+  // ---------- Fill in the blank ----------
+  { type:'fill', cat:'Terminology',
+    q:'The process within the SDLC that evaluates the quality of a component or system is ______.',
+    accept:['testing'], ex:'<b>Testing</b> evaluates quality (and is a form of quality control).' },
+  { type:'fill', cat:'Verification & Validation',
+    q:'Confirmation by examination that a work product matches a stakeholder’s needs is ______.',
+    accept:['validation'], ex:'<b>Validation</b> — building the right thing.' },
+  { type:'fill', cat:'Verification & Validation',
+    q:'Confirmation through objective evidence that specified requirements have been fulfilled is ______.',
+    accept:['verification'], ex:'<b>Verification</b> — building it right (to spec).' },
+  { type:'fill', cat:'Test Artifacts',
+    q:'A testable aspect of a component or system, used as a basis for testing, is a test ______.',
+    accept:['condition','test condition'], ex:'A <b>test condition</b> is identified during test analysis.' },
+  { type:'fill', cat:'Test Process',
+    q:'The activity that derives and specifies test cases from test conditions is test ______.',
+    accept:['design','test design'], ex:'<b>Test design</b> produces the test cases.' },
+  { type:'fill', cat:'Test Process',
+    q:'The activity that identifies test conditions by analyzing the test basis is test ______.',
+    accept:['analysis','test analysis'], ex:'<b>Test analysis</b> finds the test conditions.' },
+  { type:'fill', cat:'Error · Defect · Failure',
+    q:'Give a one-word synonym for “defect”.',
+    accept:['bug','fault'], ex:'A defect is also called a <b>bug</b> or a <b>fault</b>.' },
+  { type:'fill', cat:'Error · Defect · Failure',
+    q:'Give a one-word synonym for “error”.',
+    accept:['mistake'], ex:'An error is also called a <b>mistake</b>.' },
+  { type:'fill', cat:'QA & Debugging',
+    q:'The abbreviation “QA” stands for ______ ______.',
+    accept:['quality assurance'], ex:'<b>Quality Assurance</b> — confidence that quality requirements will be met.' },
+  { type:'fill', cat:'Terminology',
+    q:'A synonym for “coverage” is ______ coverage.',
+    accept:['test','test coverage'], ex:'<b>Test coverage</b> is the recognised synonym.' },
+
+  // ---------- Scenario (fill) ----------
+  { type:'fill', cat:'Scenario', scenario:'A tester reads the requirements specification to work out which aspects of the login feature need to be tested.',
+    q:'Which test process activity is this?',
+    accept:['test analysis','analysis'], ex:'Identifying what to test from the test basis = <b>test analysis</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'A tester reads the requirements specification to work out which aspects of the login feature need to be tested.',
+    q:'The requirements specification is acting as the ______.',
+    accept:['test basis','basis'], ex:'The information you derive tests from is the <b>test basis</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'Sarah already designed 15 test cases. Today she sets up the environment, prepares the test data, and arranges the cases into execution order.',
+    q:'Which test process activity is Sarah doing today?',
+    accept:['test implementation','implementation'], ex:'Preparing testware for execution = <b>test implementation</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'Sarah already designed 15 test cases. Today she sets up the environment, prepares the test data, and arranges the cases into execution order.',
+    q:'The ordered sequence of test cases she creates is called a test ______.',
+    accept:['procedure','test procedure'], ex:'An ordered sequence of cases = a <b>test procedure</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'Ahmed is running tests on a new build. When he enters a negative number in the age field, the application freezes.',
+    q:'The application freezing is an example of a ______.',
+    accept:['failure'], ex:'The observable malfunction is a <b>failure</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'Ahmed is running tests on a new build. When he enters a negative number in the age field, the application freezes.',
+    q:'The faulty validation code that caused it is a ______.',
+    accept:['defect','bug','fault'], ex:'The imperfection in the code is a <b>defect</b> (bug/fault).' },
+  { type:'fill', cat:'Scenario', scenario:'Ahmed is running tests on a new build. When he enters a negative number in the age field, the application freezes.',
+    q:'The developer’s original mistake while writing that code is an ______.',
+    accept:['error','mistake'], ex:'The human action behind the defect is an <b>error</b> (mistake).' },
+  { type:'fill', cat:'Scenario', scenario:'Ahmed is running tests on a new build. When he enters a negative number in the age field, the application freezes.',
+    q:'The activity Ahmed is currently performing is test ______.',
+    accept:['execution','test execution'], ex:'Running tests and producing actual results = <b>test execution</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'The team finds 40% of this sprint’s defects came from misunderstanding business rules, so they add a business-analyst review step to prevent it.',
+    q:'Identifying that underlying source of the defects is finding the ______ ______.',
+    accept:['root cause'], ex:'The underlying source is the <b>root cause</b>.' },
+  { type:'fill', cat:'Scenario', scenario:'The team finds 40% of this sprint’s defects came from misunderstanding business rules, so they add a business-analyst review step to prevent it.',
+    q:'Adding a preventive process step to build confidence in quality is an example of ______ ______ (two words / abbreviation).',
+    accept:['quality assurance','qa'], ex:'Process improvement for confidence in quality = <b>quality assurance</b> (QA).' },
+
+  // ---------- Matching ----------
+  { type:'match', cat:'Matching · Core terms',
+    q:'Match each term to its definition.',
+    pairs:[
+      {t:'Error', d:'A human action that produces an incorrect result'},
+      {t:'Defect', d:'An imperfection where a work product does not meet its requirements'},
+      {t:'Failure', d:'An event where a component or system does not perform a required function'},
+      {t:'Quality', d:'The degree to which a product satisfies stakeholders’ needs'},
+      {t:'Testware', d:'Work products produced during the test process'}
+    ],
+    ex:'Error = the human action · Defect = the flaw · Failure = the event · Quality = satisfying needs · Testware = the work products.' },
+  { type:'match', cat:'Matching · Activities',
+    q:'Match each term to its definition.',
+    pairs:[
+      {t:'Test execution', d:'Runs a test on the system, producing actual results'},
+      {t:'Test planning', d:'Establishing or updating a test plan'},
+      {t:'Test data', d:'Data needed for test execution'},
+      {t:'Test result', d:'The consequence / outcome of executing a test'},
+      {t:'Test objective', d:'The purpose for testing'}
+    ],
+    ex:'Execution runs tests · Planning sets the plan · Data feeds execution · Result is the outcome · Objective is the purpose.' }
+];
+
+/* ============================ ENGINE ============================ */
+const $ = sel => document.querySelector(sel);
+const screens = { start:$('#screen-start'), quiz:$('#screen-quiz'), results:$('#screen-results') };
+
+let mode = 'full', shufQ = true, shufO = true;
+let session = [], idx = 0, score = 0, streak = 0, answered = false, results = [];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function show(name){ for(const k in screens){ screens[k].hidden = (k!==name); } window.scrollTo({top:0, behavior:'instant'}); }
+
+/* ---- start screen wiring ---- */
+$('#modeChips').addEventListener('click', e=>{
+  const b = e.target.closest('.chip-btn'); if(!b) return;
+  mode = b.dataset.mode;
+  [...$('#modeChips').children].forEach(c=> c.setAttribute('aria-pressed', c===b));
+});
+$('#shufQ').addEventListener('change', e=> shufQ = e.target.checked);
+$('#shufO').addEventListener('change', e=> shufO = e.target.checked);
+$('#totalQ').textContent = BANK.length;
+$('#startBtn').addEventListener('click', ()=> begin(buildPool()));
+
+function buildPool(){
+  let pool = BANK.slice();
+  if(mode==='quick'){ shuffle(pool); pool = pool.slice(0,20); }
+  return pool;
+}
+
+function begin(pool){
+  session = pool.map(q=>{
+    const c = { ...q, _src:q };
+    if(c.type==='mc'){
+      const order = c.options.map((_,k)=>k);
+      if(shufO) shuffle(order);
+      c._order = order;
+    }
+    if(c.type==='match'){
+      c._defOrder = shuffle(c.pairs.map((_,k)=>k));   // shuffled definition display order
+      c._sel = {};   // defId -> termIdx
+    }
+    return c;
+  });
+  if(shufQ) shuffle(session);
+  idx = 0; score = 0; streak = 0; results = [];
+  $('#qTotal').textContent = session.length;
+  $('#topMeta').hidden = false;
+  show('quiz');
+  render();
+}
+
+function render(){
+  answered = false;
+  const q = session[idx];
+  $('#qNow').textContent = idx+1;
+  $('#qCat').textContent = q.cat;
+  $('#topMeta').textContent = (idx+1) + ' / ' + session.length;
+  $('#rail').style.width = (idx/session.length*100) + '%';
+  $('#nextBtn').hidden = true;
+  $('#skipBtn').hidden = false;
+  updateStreak();
+
+  const body = $('#qbody'); body.innerHTML = '';
+
+  if(q.scenario){
+    const sc = document.createElement('p'); sc.className='scenario'; sc.textContent = q.scenario; body.appendChild(sc);
+  }
+  const qt = document.createElement('div'); qt.className='qtext'; qt.innerHTML = q.q; body.appendChild(qt);
+
+  if(q.type==='mc') renderMC(q, body);
+  else if(q.type==='tf') renderTF(q, body);
+  else if(q.type==='fill') renderFill(q, body);
+  else if(q.type==='match') renderMatch(q, body);
+
+  // explanation container
+  const ex = document.createElement('div'); ex.className='explain'; ex.id='explain';
+  ex.innerHTML = '<div class="explain__inner"><div class="explain__card"><div class="explain__tag" id="exTag"></div><div class="explain__body" id="exBody"></div></div></div>';
+  body.appendChild(ex);
+}
+
+/* ---- multiple choice ---- */
+function renderMC(q, body){
+  const wrap = document.createElement('div'); wrap.className='opts';
+  q._order.forEach((orig, pos)=>{
+    const btn = document.createElement('button');
+    btn.className='opt'; btn.style.animationDelay = (pos*55)+'ms';
+    btn.innerHTML = '<span class="badge">'+String.fromCharCode(65+pos)+'</span><span class="otext"></span><span class="res"></span>';
+    btn.querySelector('.otext').textContent = q.options[orig];
+    btn.addEventListener('click', ()=> chooseMC(q, btn, orig, wrap));
+    wrap.appendChild(btn);
+  });
+  body.appendChild(wrap);
+}
+function chooseMC(q, btn, orig, wrap){
+  if(answered) return;
+  const correct = orig === q.answer;
+  revealMC(wrap, q, correct ? -1 : orig);
+  finish(correct, q, q.options[orig], q.options[q.answer]);
+}
+function revealMC(wrap, q, chosenWrongOrig){
+  [...wrap.children].forEach((b,pos)=>{
+    b.disabled = true;
+    const orig = q._order[pos];
+    if(orig === q.answer){ b.classList.add('correct'); b.querySelector('.res').textContent='✓'; }
+    if(orig === chosenWrongOrig){ b.classList.add('wrong'); b.querySelector('.res').textContent='✗'; }
+  });
+}
+
+/* ---- true / false ---- */
+function renderTF(q, body){
+  const wrap = document.createElement('div'); wrap.className='opts tf';
+  [['True',true],['False',false]].forEach(([label,val],pos)=>{
+    const btn = document.createElement('button');
+    btn.className='opt'; btn.style.animationDelay=(pos*55)+'ms';
+    btn.innerHTML = '<span class="otext">'+label+'</span><span class="res"></span>';
+    btn.addEventListener('click', ()=>{
+      if(answered) return;
+      const correct = val===q.answer;
+      [...wrap.children].forEach((b,i)=>{
+        b.disabled=true;
+        const bv = i===0;
+        if(bv===q.answer){ b.classList.add('correct'); b.querySelector('.res').textContent='✓'; }
+        if(bv===val && !correct){ b.classList.add('wrong'); b.querySelector('.res').textContent='✗'; }
+      });
+      finish(correct, q, label, q.answer?'True':'False');
+    });
+    wrap.appendChild(btn);
+  });
+  body.appendChild(wrap);
+}
+
+/* ---- fill in the blank ---- */
+function norm(s){ return s.toLowerCase().trim().replace(/[.,!?;:]+$/,'').replace(/^(the|a|an)\s+/,'').replace(/\s+/g,' '); }
+function renderFill(q, body){
+  const wrap = document.createElement('div'); wrap.className='fill';
+  const input = document.createElement('input'); input.type='text'; input.placeholder='Type your answer…'; input.autocomplete='off'; input.id='fillInput';
+  const sub = document.createElement('button'); sub.className='btn primary'; sub.textContent='Check'; sub.id='fillSubmit';
+  const submit = ()=>{
+    if(answered) return;
+    const val = input.value;
+    if(!norm(val)) { input.focus(); return; }
+    const correct = q.accept.some(a=> norm(a)===norm(val));
+    input.disabled = true; sub.disabled = true;
+    input.classList.add(correct?'correct':'wrong');
+    finish(correct, q, val||'(blank)', q.accept[0]);
+  };
+  sub.addEventListener('click', submit);
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); answered? next() : submit(); } });
+  wrap.append(input, sub); body.appendChild(wrap);
+  const hint = document.createElement('p'); hint.className='hint'; hint.textContent='Case, punctuation and “a / the” are ignored.'; body.appendChild(hint);
+  setTimeout(()=> input.focus(), 60);
+}
+
+/* ---- matching ---- */
+function renderMatch(q, body){
+  const grid = document.createElement('div'); grid.className='match';
+  const left = document.createElement('div'); left.className='match__col';
+  const right = document.createElement('div'); right.className='match__col defs';
+  left.innerHTML = '<h4>Term</h4>'; right.innerHTML = '<h4>Definition</h4>';
+
+  q.pairs.forEach((p,termIdx)=>{
+    const t = document.createElement('button'); t.className='mterm'; t.dataset.term=termIdx;
+    t.innerHTML = '<span class="num">'+(termIdx+1)+'</span><span>'+p.t+'</span>';
+    t.addEventListener('click', ()=> selectTerm(q, t, termIdx, grid));
+    left.appendChild(t);
+  });
+  q._defOrder.forEach(defId=>{
+    const d = document.createElement('button'); d.className='mdef'; d.dataset.def=defId;
+    d.innerHTML = '<span class="num">·</span><span>'+q.pairs[defId].d+'</span>';
+    d.addEventListener('click', ()=> selectDef(q, d, defId, grid));
+    right.appendChild(d);
+  });
+  grid.append(left, right); body.appendChild(grid);
+
+  const check = document.createElement('button'); check.className='btn primary match-check'; check.id='matchCheck'; check.textContent='Check matches'; check.disabled=true;
+  check.addEventListener('click', ()=> checkMatch(q, grid));
+  body.appendChild(check);
+}
+let activeTerm = null;
+function selectTerm(q, el, termIdx, grid){
+  if(answered) return;
+  activeTerm = termIdx;
+  grid.querySelectorAll('.mterm').forEach(t=> t.classList.toggle('active', +t.dataset.term===termIdx));
+}
+function selectDef(q, el, defId, grid){
+  if(answered || activeTerm===null) return;
+  // remove this term from any def it was on
+  for(const d in q._sel){ if(q._sel[d]===activeTerm) delete q._sel[d]; }
+  q._sel[defId] = activeTerm;
+  activeTerm = null;
+  grid.querySelectorAll('.mterm').forEach(t=> t.classList.remove('active'));
+  // repaint def badges
+  grid.querySelectorAll('.mdef').forEach(d=>{
+    const id = +d.dataset.def; const term = q._sel[id];
+    const num = d.querySelector('.num');
+    if(term!==undefined){ d.classList.add('assigned'); num.textContent = term+1; }
+    else { d.classList.remove('assigned'); num.textContent='·'; }
+  });
+  $('#matchCheck').disabled = Object.keys(q._sel).length !== q.pairs.length;
+}
+function checkMatch(q, grid){
+  if(answered) return;
+  let right=0;
+  grid.querySelectorAll('.mdef').forEach(d=>{
+    d.disabled=true;
+    const id=+d.dataset.def; const term=q._sel[id];
+    const ok = term===id;
+    d.classList.add(ok?'correct':'wrong');
+    if(ok) right++;
+  });
+  grid.querySelectorAll('.mterm').forEach(t=> t.disabled=true);
+  $('#matchCheck').disabled=true; $('#matchCheck').style.display='none';
+  const allRight = right===q.pairs.length;
+  finish(allRight, q, right+'/'+q.pairs.length+' correct', 'all '+q.pairs.length+' matched', true);
+}
+
+/* ---- shared: finish a question ---- */
+function finish(correct, q, yourText, correctText, isMatch){
+  answered = true;
+  $('#skipBtn').hidden = true;
+  if(correct){ score++; streak++; } else { streak=0; }
+  results.push({ q, correct, your:yourText, right:correctText });
+  // explanation
+  const tag=$('#exTag'), bod=$('#exBody'), box=$('#explain');
+  if(correct){ tag.textContent='✓ Correct'; tag.className='explain__tag ok'; }
+  else { tag.textContent = isMatch? '✗ Not all matched' : '✗ Not quite'; tag.className='explain__tag no'; }
+  bod.innerHTML = q.ex + (correct? '' : ' <b>Answer:</b> '+correctText + '.');
+  box.classList.add('open');
+  updateStreak();
+  const nb=$('#nextBtn'); nb.hidden=false; nb.textContent = (idx===session.length-1)?'See results →':'Next →';
+}
+
+function updateStreak(){
+  const s=$('#streak');
+  if(streak>=2){ s.textContent='🔥 Streak ×'+streak; s.classList.add('show'); }
+  else s.classList.remove('show');
+}
+
+function next(){
+  if(idx < session.length-1){ idx++; render(); }
+  else showResults();
+}
+
+$('#nextBtn').addEventListener('click', next);
+$('#skipBtn').addEventListener('click', ()=>{
+  if(answered) return;
+  const q = session[idx];
+  if(q.type==='mc'){ revealMC($('#qbody .opts'), q, -1); finish(false,q,'(skipped)',q.options[q.answer]); }
+  else if(q.type==='tf'){
+    const wrap=$('#qbody .opts'); [...wrap.children].forEach((b,i)=>{ b.disabled=true; if((i===0)===q.answer){b.classList.add('correct');b.querySelector('.res').textContent='✓';} });
+    finish(false,q,'(skipped)',q.answer?'True':'False');
+  }
+  else if(q.type==='fill'){ const inp=$('#fillInput'); inp.disabled=true; $('#fillSubmit').disabled=true; finish(false,q,'(skipped)',q.accept[0]); }
+  else if(q.type==='match'){
+    const grid=$('#qbody .match');
+    grid.querySelectorAll('.mdef').forEach(d=>{ d.disabled=true; const id=+d.dataset.def; d.classList.add('correct'); d.querySelector('.num').textContent=id+1; });
+    grid.querySelectorAll('.mterm').forEach(t=>t.disabled=true);
+    const mc=$('#matchCheck'); if(mc) mc.style.display='none';
+    finish(false,q,'(skipped)','all matched',true);
+  }
+});
+
+/* ---- results ---- */
+function showResults(){
+  $('#rail').style.width='100%';
+  const total=session.length, missed=total-score, pct=Math.round(score/total*100);
+  $('#scoreNum').textContent=score; $('#scoreTot').textContent=total;
+  $('#bdOk').textContent=score; $('#bdNo').textContent=missed; $('#bdPct').textContent=pct+'%';
+  $('#pctLine').textContent = pct+'% — '+score+' of '+total+' correct';
+  let v;
+  if(pct>=90) v='Exam-ready. You know these cold.';
+  else if(pct>=75) v='Strong. Tighten the few you missed.';
+  else if(pct>=60) v='Getting there — review and run it again.';
+  else v='Foundation needs another pass. Re-read, then retry.';
+  $('#verdict').textContent=v;
+  buildReview();
+  $('#review').hidden=true; $('#reviewBtn').textContent='Show review ↓';
+  $('#topMeta').hidden=true;
+  show('results');
+}
+function buildReview(){
+  const wrong = results.filter(r=> !r.correct);
+  const box=$('#review'); box.innerHTML='';
+  $('#reviewBtn').textContent = wrong.length? ('Show review ↓ ('+wrong.length+')') : 'All correct 🎉';
+  $('#reviewBtn').disabled = wrong.length===0;
+  if(!wrong.length){ return; }
+  const h=document.createElement('h3'); h.textContent='Questions to revisit'; box.appendChild(h);
+  wrong.forEach(r=>{
+    const it=document.createElement('div'); it.className='rev-item';
+    const q=document.createElement('div'); q.className='rev-q'; q.innerHTML=(r.q.scenario? '<em>'+r.q.scenario+'</em><br/>':'')+r.q.q; it.appendChild(q);
+    if(r.q.type!=='match'){
+      const yo=document.createElement('div'); yo.className='rev-line';
+      const yl=document.createElement('span'); yl.className='lbl'; yl.textContent='Your answer: ';
+      const yv=document.createElement('span'); yv.className='rev-yours'; yv.textContent=r.your;   // user input → textContent (XSS-safe)
+      yo.append(yl, yv); it.appendChild(yo);
+      const co=document.createElement('div'); co.className='rev-line';
+      const cl=document.createElement('span'); cl.className='lbl'; cl.textContent='Correct: ';
+      const cv=document.createElement('span'); cv.className='rev-correct'; cv.textContent=r.right;
+      co.append(cl, cv); it.appendChild(co);
+    }
+    const ex=document.createElement('div'); ex.className='rev-ex'; ex.innerHTML=r.q.ex; it.appendChild(ex);
+    box.appendChild(it);
+  });
+}
+$('#reviewBtn').addEventListener('click', ()=>{
+  const r=$('#review'); r.hidden=!r.hidden;
+  $('#reviewBtn').textContent = r.hidden? ('Show review ↓ ('+results.filter(x=>!x.correct).length+')') : 'Hide review ↑';
+  if(!r.hidden) r.scrollIntoView({behavior:'smooth'});
+});
+$('#retryBtn').addEventListener('click', ()=> begin(buildPool()));
+$('#retryWrongBtn').addEventListener('click', ()=>{
+  const wrong = results.filter(r=>!r.correct).map(r=> r.q._src);
+  if(!wrong.length){ begin(buildPool()); return; }
+  begin(wrong);
+});
+
+/* ---- global keyboard ---- */
+document.addEventListener('keydown', e=>{
+  if(screens.quiz.hidden) return;
+  const q=session[idx];
+  if(answered){
+    if(e.key==='Enter' && document.activeElement.id!=='fillInput'){ e.preventDefault(); next(); }
+    return;
+  }
+  if((q.type==='mc' || q.type==='tf') && /^[1-9]$/.test(e.key)){
+    const opts=$('#qbody').querySelectorAll('.opt');
+    const n=parseInt(e.key)-1;
+    if(n<opts.length){ opts[n].click(); }
+  }
+});
+</script>
+</body>
+</html>
